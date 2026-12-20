@@ -2163,13 +2163,31 @@ function bindViewEvents() {
   if (unsettleBtn) unsettleBtn.addEventListener("click", () => runReconcile(false));
 }
 
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
 function pickMaleVoice(voices, lang) {
-  const maleHints = ["male", "rishi", "prabhat", "ravi", "hemant", "gagan", "daniel", "david", "alex", "mark", "guy"];
+  const maleHints = ["male", "rishi", "prabhat", "ravi", "hemant", "gagan", "daniel", "david", "alex", "mark", "guy", "george", "ryan", "james"];
+  const femaleHints = ["female", "sapna", "heera", "veena", "zira", "susan", "hazel", "samantha", "karen", "fiona", "lekha", "aditi", "raveena", "aria", "jenny"];
+  const isMale = (v) => maleHints.some((h) => v.name.toLowerCase().includes(h));
+  const isFemale = (v) => femaleHints.some((h) => v.name.toLowerCase().includes(h));
+
   const prefix = (lang || "kn-IN").split("-")[0].toLowerCase();
   const byLang = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
   const byEnIn = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en-in"));
-  const pool = byLang.length ? byLang : (byEnIn.length ? byEnIn : voices);
-  return pool.find((v) => maleHints.some((h) => v.name.toLowerCase().includes(h))) || pool[0] || null;
+  const byEn = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+
+  for (const pool of [byLang, byEnIn, byEn, voices]) {
+    const m = pool.find(isMale);
+    if (m) return m;
+  }
+  for (const pool of [byLang, byEnIn, byEn, voices]) {
+    const nonF = pool.find((v) => !isFemale(v));
+    if (nonF) return nonF;
+  }
+  return voices[0] || null;
 }
 
 function speakVoiceText(text, onDone) {
@@ -2181,12 +2199,16 @@ function speakVoiceText(text, onDone) {
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const lang = cfg?.languages?.language || "kn-IN";
-  u.lang = lang;
   const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
   const chosen = pickMaleVoice(voices, lang);
-  if (chosen) u.voice = chosen;
+  if (chosen) {
+    u.voice = chosen;
+    u.lang = chosen.lang || lang;
+  } else {
+    u.lang = lang;
+  }
   u.rate = Number(cfg?.languages?.rate || 1.0);
-  u.pitch = 0.85;
+  u.pitch = 0.78;
   u.onend = () => { if (onDone) onDone(); };
   u.onerror = () => { if (onDone) onDone(); };
   window.speechSynthesis.speak(u);
