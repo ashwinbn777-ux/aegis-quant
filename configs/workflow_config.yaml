@@ -1,0 +1,15 @@
+# Workflow & Orchestrator Configuration
+orchestrator:
+  mode: "dry_run"                    # "dry_run" (deterministic offline) | "llm"
+  debate_rounds: 2                   # Bounded Bull vs. Bear rounds
+  settlement_cycle: "T+1"            # T+1 settlement & intraday recon
+  enforce_point_in_time: true        # Strict as_of cutoff (zero look-ahead bias)
+
+llm:
+  provider: "gemini"                 # Placeholder for pluggable adapter
+  model: "gemini-2.5-flash"
+  temperature: 0.2
+
+paths:
+  runs_dir: "runs"
+  memory_file: "runs/episodic_memory.json"

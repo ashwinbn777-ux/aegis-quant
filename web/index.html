@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aegis Quant — Indian Markets (NSE) Multi-Agent Orchestrator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <div class="brand-title">Aegis Quant</div>
+            <div class="brand-sub">NSE Real Data · INR</div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Control Plane</div>
+          <button class="nav-item active" data-view="command">
+            <span class="nav-item-left"><span class="nav-dot"></span>Command Center</span>
+          </button>
+          <button class="nav-item" data-view="warroom">
+            <span class="nav-item-left"><span class="nav-dot"></span>AI War Room (Talk)</span>
+            <span class="nav-badge" style="background:var(--emerald-soft);color:var(--emerald);">LIVE</span>
+          </button>
+          <button class="nav-item" data-view="scout">
+            <span class="nav-item-left"><span class="nav-dot"></span>5-Day AI Scout Team</span>
+            <span class="nav-badge violet">NEW</span>
+          </button>
+          <button class="nav-item" data-view="nextday">
+            <span class="nav-item-left"><span class="nav-dot"></span>Next-Day Top 5 Team</span>
+            <span class="nav-badge" style="background:var(--emerald-soft);color:var(--emerald);">H²</span>
+          </button>
+          <button class="nav-item" data-view="universe">
+            <span class="nav-item-left"><span class="nav-dot"></span>NSE 500 Directory</span>
+            <span class="nav-badge" id="nav-universe-count" style="background:var(--cobalt-soft);color:var(--cobalt);">500</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Front Office</div>
+          <button class="nav-item" data-view="research">
+            <span class="nav-item-left"><span class="nav-dot"></span>Analysts &amp; Debate</span>
+          </button>
+          <button class="nav-item" data-view="risk">
+            <span class="nav-item-left"><span class="nav-dot"></span>Risk &amp; Compliance</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Controls (Firewall)</div>
+          <button class="nav-item" data-view="gate">
+            <span class="nav-item-left"><span class="nav-dot"></span>Human Fiduciary Gate</span>
+            <span class="nav-badge" id="nav-pending-count">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Books &amp; Training</div>
+          <button class="nav-item" data-view="books">
+            <span class="nav-item-left"><span class="nav-dot"></span>Three-Book Ledger (T+1)</span>
+            <span class="nav-badge amber" id="nav-breaks-count">0</span>
+          </button>
+          <button class="nav-item" data-view="backtest">
+            <span class="nav-item-left"><span class="nav-dot"></span>NIFTY Training &amp; Backtest</span>
+          </button>
+          <button class="nav-item" data-view="scout_bt">
+            <span class="nav-item-left"><span class="nav-dot"></span>Scout Hit-Rate Lab</span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="officer-card">
+            <div class="officer-name">Designated Portfolio Officer</div>
+            <div class="officer-role">NSE CSV + Yahoo Finance Live</div>
+            <span class="paper-pill">● REAL DATA · PAPER MODE</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <input
+              id="ticker-select"
+              class="ticker-select"
+              list="nse500-list"
+              value="^NSEI"
+              placeholder="Search any NSE 500 stock..."
+              style="width:210px;"
+              title="Type any of the 500 NIFTY stocks (e.g. TRENT.NS, HAL.NS, RELIANCE.NS)"
+            />
+            <datalist id="nse500-list">
+              <option value="^NSEI">NIFTY 50 Index (NSE CSV)</option>
+            </datalist>
+            <span class="chip mono" id="top-asof">Point-in-Time</span>
+            <span class="chip cobalt mono" id="top-run-id">Loading...</span>
+          </div>
+          <div class="topbar-right">
+            <button id="btn-run-workflow" class="btn btn-primary">
+              ▶ Run Real-Data Workflow
+            </button>
+          </div>
+        </header>
+
+        <main class="content" id="view-root">
+          <div class="card">Loading real NSE CSV &amp; Yahoo Finance data...</div>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

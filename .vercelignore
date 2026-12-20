@@ -1,0 +1,8 @@
+# Keep secrets & huge raw training CSV out of Vercel deployments
+configs/phone.local.json
+.env
+data/nifty500_5yr_data.csv
+__pycache__/
+*.pyc
+tests/
+reports/

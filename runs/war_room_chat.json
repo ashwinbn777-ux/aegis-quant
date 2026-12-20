@@ -1,0 +1,161 @@
+[
+  {
+    "id": "welcome",
+    "sender": "team",
+    "team_id": "all",
+    "speaker": "Aegis Quant War Room",
+    "badge": "ONLINE",
+    "color": "cobalt",
+    "mode": "DETERMINISTIC_FALLBACK",
+    "timestamp_ist": "11:46 IST",
+    "text": "Welcome to the **AI War Room**! You can talk to **ALL teams** (`@all`) or call any specific team: **`@scout`** (5-Day live watch), **`@nextday`** (551k-row Harness\u00b2 Top 5), **`@research`** (Bull vs Bear + live news), **`@risk`** (position sizing & stop-loss), or **`@advisor`** (SIP, taxes, P/E, RBI, and any personal finance question). You can also click **\ud83c\udfa4 Speak** to talk by voice!"
+  },
+  {
+    "id": "u_c78c48",
+    "sender": "user",
+    "speaker": "You",
+    "timestamp_ist": "11:46 IST",
+    "text": "@all analyze RELIANCE"
+  },
+  {
+    "id": "t_3b1616",
+    "sender": "team",
+    "team_id": "scout",
+    "speaker": "5-Day AI Scout Team",
+    "badge": "SCOUT 5D",
+    "color": "violet",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "RELIANCE.NS",
+    "timestamp_ist": "11:46 IST",
+    "text": "**RELIANCE.NS (Reliance Industries Ltd.)** \u2014 Live price **\u20b91,246.00** (`as_of 2026-12-18`). 5-Day return: **-3.01%** (`2/5` green days, **BALANCED** volume flow). Verdict: **LIKELY DOWN \u2192 SELL** (score **-68/100**, confidence **80%**). Key levels: Support **\u20b91,227.30** | Resistance **\u20b91,294.10** | Suggested Stop **\u20b91,299.44** | Target **\u20b91,139.12**."
+  },
+  {
+    "id": "t_c8a14d",
+    "sender": "team",
+    "team_id": "nextday",
+    "speaker": "Next-Day Top 5 Team (H\u00b2)",
+    "badge": "NEXT-DAY H\u00b2",
+    "color": "emerald",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "RELIANCE.NS",
+    "timestamp_ist": "11:46 IST",
+    "text": "Trained on **551,643 real rows** across **500 NIFTY 500 stocks** (`48.6%` unseen 2025\u201326 win rate, `12/38` Harness\u00b2 edits composed). **Top 5 BUY:** **NTPC** (+4.9 pts), **SBIN** (+17.8 pts), **NESTLEIND** (+17.9 pts), **BAJFINANCE** (+18.4 pts), **ITC** (+3.4 pts). **Top 5 SELL/Avoid:** **AXISBANK** (-25.2 pts), **TITAN** (-57.4 pts), **BHARTIARTL** (-25.5 pts), **ADANIPORTS** (-14.4 pts), **TRENT** (-49.9 pts). *Note: Probabilistic picks \u2014 no AI can guarantee tomorrow's exact move.*"
+  },
+  {
+    "id": "t_e3bed6",
+    "sender": "team",
+    "team_id": "research",
+    "speaker": "Research & Debate Desk",
+    "badge": "RESEARCH",
+    "color": "cobalt",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "RELIANCE.NS",
+    "timestamp_ist": "11:46 IST",
+    "text": "**Bull vs. Bear on RELIANCE.NS** \u2014 **Bull case:** 5D return -3.01%, BALANCED flow, RSI 33.4. **Bear case:** RSI(14) at 33.4 shows persistent weakness \u2014 wait for reversal confirmation. **Live News:** \"Reliance Industries Share Price Gains as RIL Agrees to Pay \u20b916,371 Crore to Settle KG Basin Gas Dispute\" (Kotak Neo) | \"Citi downgrades Reliance Industries to 'neutral', raises target to \u20b91,500\" (Business Standard)"
+  },
+  {
+    "id": "t_50ff54",
+    "sender": "team",
+    "team_id": "risk",
+    "speaker": "Risk & Compliance Officer",
+    "badge": "RISK GATE",
+    "color": "crimson",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "RELIANCE.NS",
+    "timestamp_ist": "11:46 IST",
+    "text": "**Risk Gate for RELIANCE.NS** (\u20b910,00,000 paper mandate): Entry **\u20b91,246.00**, Stop **\u20b91,299.44** (`\u20b953.44` risk/sh). Under the **1% risk rule (\u20b910,000 max loss)** & **15% IPS order cap (\u20b91,50,000)**, safe max size = **120 shares** (**\u20b9149,520** notional). Annualized vol: **20.0%**. Remember ~0.10% round-trip STT/fees."
+  },
+  {
+    "id": "u_907346",
+    "sender": "user",
+    "speaker": "You",
+    "timestamp_ist": "11:46 IST",
+    "text": "@advisor SIP 10000 for 10 years at 12%"
+  },
+  {
+    "id": "t_b39015",
+    "sender": "team",
+    "team_id": "advisor",
+    "speaker": "Personal Finance Mentor",
+    "badge": "FINANCE",
+    "color": "amber",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "11:46 IST",
+    "text": "**Quick SIP Math:** Investing **\u20b910,000/month** for **10 years** at an illustrative **12.0%/yr** \u2192 Total invested **\u20b91,200,000**, estimated future value **\u20b92,323,391** (gain **\u20b91,123,391**). *Note: market returns are not guaranteed.*"
+  },
+  {
+    "id": "u_eddd92",
+    "sender": "user",
+    "speaker": "You",
+    "timestamp_ist": "11:46 IST",
+    "text": "@risk position size for SBIN"
+  },
+  {
+    "id": "t_729bd2",
+    "sender": "team",
+    "team_id": "risk",
+    "speaker": "Risk & Compliance Officer",
+    "badge": "RISK GATE",
+    "color": "crimson",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "SBIN.NS",
+    "timestamp_ist": "11:46 IST",
+    "text": "**Risk Gate for SBIN.NS** (\u20b910,00,000 paper mandate): Entry **\u20b91,112.00**, Stop **\u20b91,165.60** (`\u20b953.60` risk/sh). Under the **1% risk rule (\u20b910,000 max loss)** & **15% IPS order cap (\u20b91,50,000)**, safe max size = **134 shares** (**\u20b9149,008** notional). Annualized vol: **28.2%**. Remember ~0.10% round-trip STT/fees."
+  },
+  {
+    "id": "u_cf092d",
+    "sender": "user",
+    "speaker": "You",
+    "timestamp_ist": "11:49 IST",
+    "text": "check SBIN"
+  },
+  {
+    "id": "t_fc8590",
+    "sender": "team",
+    "team_id": "scout",
+    "speaker": "5-Day AI Scout Team",
+    "badge": "SCOUT 5D",
+    "color": "violet",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "SBIN.NS",
+    "timestamp_ist": "11:49 IST",
+    "text": "**SBIN.NS (State Bank of India)** \u2014 Live price **\u20b91,112.00** (`as_of 2026-12-18`). 5-Day return: **-2.54%** (`2/5` green days, **DISTRIBUTION** volume flow). Verdict: **LIKELY DOWN \u2192 SELL** (score **-51/100**, confidence **74%**). Key levels: Support **\u20b91,070.70** | Resistance **\u20b91,137.70** | Suggested Stop **\u20b91,165.60** | Target **\u20b91,004.80**."
+  },
+  {
+    "id": "t_707709",
+    "sender": "team",
+    "team_id": "nextday",
+    "speaker": "Next-Day Top 5 Team (H\u00b2)",
+    "badge": "NEXT-DAY H\u00b2",
+    "color": "emerald",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "SBIN.NS",
+    "timestamp_ist": "11:49 IST",
+    "text": "Trained on **551,643 real rows** across **500 NIFTY 500 stocks** (`48.6%` unseen 2025\u201326 win rate, `12/38` Harness\u00b2 edits composed). **Top 5 BUY:** **NTPC** (+4.9 pts), **SBIN** (+17.8 pts), **NESTLEIND** (+17.9 pts), **BAJFINANCE** (+18.4 pts), **ITC** (+3.4 pts). **Top 5 SELL/Avoid:** **AXISBANK** (-25.2 pts), **TITAN** (-57.4 pts), **BHARTIARTL** (-25.5 pts), **ADANIPORTS** (-14.4 pts), **TRENT** (-49.9 pts). *Note: Probabilistic picks \u2014 no AI can guarantee tomorrow's exact move.*"
+  },
+  {
+    "id": "t_4bf187",
+    "sender": "team",
+    "team_id": "research",
+    "speaker": "Research & Debate Desk",
+    "badge": "RESEARCH",
+    "color": "cobalt",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "SBIN.NS",
+    "timestamp_ist": "11:49 IST",
+    "text": "**Bull vs. Bear on SBIN.NS** \u2014 **Bull case:** 5D return -2.54%, DISTRIBUTION flow, RSI 52.8. **Bear case:** Elevated 20d realized volatility (28.2%) increases whipsaw risk. **Live News:** \"State Bank of India sanctions Vodafone Idea loan, other PSBs may follow\" (Business Standard) | \"SBI and PFRDA organise special outreach programme on Atal Pension Yojana in Guwahati\" (Press Information Bureau)"
+  },
+  {
+    "id": "t_7f65d3",
+    "sender": "team",
+    "team_id": "risk",
+    "speaker": "Risk & Compliance Officer",
+    "badge": "RISK GATE",
+    "color": "crimson",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": "SBIN.NS",
+    "timestamp_ist": "11:49 IST",
+    "text": "**Risk Gate for SBIN.NS** (\u20b910,00,000 paper mandate): Entry **\u20b91,112.00**, Stop **\u20b91,165.60** (`\u20b953.60` risk/sh). Under the **1% risk rule (\u20b910,000 max loss)** & **15% IPS order cap (\u20b91,50,000)**, safe max size = **134 shares** (**\u20b9149,008** notional). Annualized vol: **28.2%**. Remember ~0.10% round-trip STT/fees."
+  }
+]

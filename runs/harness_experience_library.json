@@ -1,0 +1,357 @@
+{
+  "source_repo": "https://github.com/google-research/harness2",
+  "mode": "5-Year / 500-Stock Propose \u2192 Probe \u2192 Compose + Experience Library",
+  "cycles_run": 38,
+  "edits_composed": 12,
+  "edits_rejected": 26,
+  "active_guardrails": {
+    "max_rsi_buy": 68.0,
+    "min_rsi_sell": 32.0,
+    "max_vol_cap": 0.35,
+    "min_vol_ratio": 0.8
+  },
+  "experience_library": [
+    {
+      "date": "2026-05-19",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 49.8,
+      "new_probe_wr": 49.8,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2026-04-02",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 48.0,
+      "new_probe_wr": 48.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2026-02-16",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost volume flow & relative strength",
+      "status": "COMPOSED",
+      "base_probe_wr": 49.8,
+      "new_probe_wr": 50.2,
+      "delta_net_pct": 0.032
+    },
+    {
+      "date": "2026-01-01",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 44.5,
+      "new_probe_wr": 44.5,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2025-11-19",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 45.4,
+      "new_probe_wr": 45.4,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2025-10-06",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 47.0,
+      "new_probe_wr": 47.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2025-08-21",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 52.8,
+      "new_probe_wr": 52.8,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2025-07-09",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 52.0,
+      "new_probe_wr": 52.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2025-05-28",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost RSI mean-reversion vs 5D momentum",
+      "status": "COMPOSED",
+      "base_probe_wr": 45.8,
+      "new_probe_wr": 46.8,
+      "delta_net_pct": 0.041
+    },
+    {
+      "date": "2025-04-11",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost MACD & SMA trend weights",
+      "status": "COMPOSED",
+      "base_probe_wr": 47.4,
+      "new_probe_wr": 48.5,
+      "delta_net_pct": 0.051
+    },
+    {
+      "date": "2025-02-24",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 48.0,
+      "new_probe_wr": 48.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2025-01-14",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 50.2,
+      "new_probe_wr": 50.2,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2024-12-02",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 51.0,
+      "new_probe_wr": 51.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2024-10-17",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost volume flow & relative strength",
+      "status": "COMPOSED",
+      "base_probe_wr": 51.0,
+      "new_probe_wr": 51.7,
+      "delta_net_pct": 0.031
+    },
+    {
+      "date": "2024-09-04",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 50.0,
+      "new_probe_wr": 50.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2024-07-23",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 48.2,
+      "new_probe_wr": 48.2,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2024-06-07",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost volume flow & relative strength",
+      "status": "COMPOSED",
+      "base_probe_wr": 43.5,
+      "new_probe_wr": 44.2,
+      "delta_net_pct": 0.087
+    },
+    {
+      "date": "2024-04-24",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 49.0,
+      "new_probe_wr": 49.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2024-03-06",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost volume flow & relative strength",
+      "status": "COMPOSED",
+      "base_probe_wr": 48.2,
+      "new_probe_wr": 50.0,
+      "delta_net_pct": 0.051
+    },
+    {
+      "date": "2024-01-23",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 45.5,
+      "new_probe_wr": 45.5,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2023-12-08",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 49.0,
+      "new_probe_wr": 49.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2023-10-25",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost RSI mean-reversion vs 5D momentum",
+      "status": "COMPOSED",
+      "base_probe_wr": 48.5,
+      "new_probe_wr": 48.8,
+      "delta_net_pct": 0.04
+    },
+    {
+      "date": "2023-09-08",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 50.0,
+      "new_probe_wr": 50.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2023-07-27",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 45.5,
+      "new_probe_wr": 45.5,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2023-06-14",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 49.8,
+      "new_probe_wr": 49.8,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2023-05-03",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 52.0,
+      "new_probe_wr": 52.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2023-03-15",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "Boost RSI mean-reversion vs 5D momentum",
+      "status": "COMPOSED",
+      "base_probe_wr": 49.5,
+      "new_probe_wr": 49.8,
+      "delta_net_pct": 0.053
+    },
+    {
+      "date": "2023-01-31",
+      "dominant_fault": "OVERNIGHT_NEWS_SHOCK",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 46.5,
+      "new_probe_wr": 46.5,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2022-12-19",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 50.3,
+      "new_probe_wr": 50.3,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2022-11-04",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 50.5,
+      "new_probe_wr": 50.5,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2022-09-21",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 50.5,
+      "new_probe_wr": 50.5,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2022-08-05",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "Boost volume flow & relative strength",
+      "status": "COMPOSED",
+      "base_probe_wr": 48.5,
+      "new_probe_wr": 48.8,
+      "delta_net_pct": 0.034
+    },
+    {
+      "date": "2022-06-24",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 46.5,
+      "new_probe_wr": 46.5,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2022-05-13",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 47.2,
+      "new_probe_wr": 47.2,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2022-03-29",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "Tighten volatility cap (<35%) & volume (>0.8x)",
+      "status": "COMPOSED",
+      "base_probe_wr": 45.0,
+      "new_probe_wr": 49.2,
+      "delta_net_pct": 0.259
+    },
+    {
+      "date": "2022-02-11",
+      "dominant_fault": "VOLATILITY_WHIPSAW",
+      "proposal": "KEEP_ACTIVE",
+      "status": "REJECTED",
+      "base_probe_wr": 46.0,
+      "new_probe_wr": 46.0,
+      "delta_net_pct": 0.0
+    },
+    {
+      "date": "2021-12-30",
+      "dominant_fault": "OVERSOLD_BOUNCE",
+      "proposal": "Boost RSI mean-reversion vs 5D momentum",
+      "status": "COMPOSED",
+      "base_probe_wr": 47.5,
+      "new_probe_wr": 47.8,
+      "delta_net_pct": 0.035
+    },
+    {
+      "date": "2021-11-17",
+      "dominant_fault": "OVERSOLD_BOUNCE",
+      "proposal": "Add RSI 32\u201368 anti-chasing guardrail",
+      "status": "COMPOSED",
+      "base_probe_wr": 48.0,
+      "new_probe_wr": 51.5,
+      "delta_net_pct": 0.192
+    }
+  ]
+}

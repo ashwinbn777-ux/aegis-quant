@@ -1,0 +1,8 @@
+# Never commit secrets, local phone credentials, or huge raw training CSV
+configs/phone.local.json
+.env
+data/nifty500_5yr_data.csv
+reports/
+__pycache__/
+*.pyc
+.vercel/

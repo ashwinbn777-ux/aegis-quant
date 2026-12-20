@@ -1,0 +1,8 @@
+{
+  "_comment": "Fill in locally on your machine ONLY (never commit or share in chat). Or use env vars TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER, USER_PHONE_NUMBER, PUBLIC_WEBHOOK_URL.",
+  "account_sid": "",
+  "auth_token": "",
+  "from_number": "",
+  "to_number": "",
+  "public_base_url": ""
+}

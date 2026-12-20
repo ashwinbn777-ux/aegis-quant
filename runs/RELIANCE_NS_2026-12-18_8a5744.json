@@ -1,0 +1,203 @@
+{
+  "run_id": "RELIANCE_NS_2026-12-18_8a5744",
+  "created_at": "2026-12-19T12:29:29.069154+00:00",
+  "ticker": "RELIANCE.NS",
+  "as_of": "2026-12-18",
+  "snapshot": {
+    "ticker": "RELIANCE.NS",
+    "as_of": "2026-12-18",
+    "price": 1246.0,
+    "prev_close": 1244.0,
+    "pe_ratio": 0.0,
+    "revenue_growth_yoy": -0.1932,
+    "profit_margin": -0.0942,
+    "rsi_14": 33.38,
+    "sma_20": 1324.96,
+    "sma_50": 1279.95,
+    "macd_signal": "bearish",
+    "annualized_volatility": 0.1997,
+    "sentiment_score": -0.93,
+    "news_headlines": [
+      "Reliance Industries Ltd. closed at 1,246.00 (+0.16%) on 2026-12-18 [YAHOO_FINANCE_LIVE].",
+      "20-day momentum -9.42% | Drawdown from 50d high -11.11% | Vol ratio 0.84x avg.",
+      "MACD (-15.50 vs signal -0.35) signals BEARISH; RSI(14)=33.4."
+    ],
+    "macro_note": "Real market data (NSE, INR) · 247 trading days loaded.",
+    "currency": "INR",
+    "data_source": "YAHOO_FINANCE_LIVE",
+    "turnover_cr": null,
+    "volume_ratio": 0.84,
+    "roc_20d": -0.0942,
+    "timestamp_verified": true
+  },
+  "analyst_reports": [
+    {
+      "domain": "fundamental",
+      "ticker": "RELIANCE.NS",
+      "as_of": "2026-12-18",
+      "stance": "bearish",
+      "confidence": 0.72,
+      "summary": "1Y return=-19.32%, 20d momentum=-9.42%, Index/no P/E in feed.",
+      "key_signals": [
+        "Trailing return: -19.32%",
+        "20D ROC: -9.42%",
+        "Vol ratio 0.84x 20d avg",
+        "Source: YAHOO_FINANCE_LIVE"
+      ]
+    },
+    {
+      "domain": "sentiment",
+      "ticker": "RELIANCE.NS",
+      "as_of": "2026-12-18",
+      "stance": "bearish",
+      "confidence": 0.7,
+      "summary": "Price-derived trend & RSI mood score is -0.93 (range -1 to +1).",
+      "key_signals": [
+        "Momentum mood: -0.93",
+        "Vol ratio: 0.84x avg"
+      ]
+    },
+    {
+      "domain": "news",
+      "ticker": "RELIANCE.NS",
+      "as_of": "2026-12-18",
+      "stance": "bearish",
+      "confidence": 0.64,
+      "summary": "Synthesized 3 factual market summaries from YAHOO_FINANCE_LIVE.",
+      "key_signals": [
+        "Reliance Industries Ltd. closed at 1,246.00 (+0.16%) on 2026-12-18 [YAHOO_FINANCE_LIVE].",
+        "20-day momentum -9.42% | Drawdown from 50d high -11.11% | Vol ratio 0.84x avg.",
+        "MACD (-15.50 vs signal -0.35) signals BEARISH; RSI(14)=33.4.",
+        "Context: Real market data (NSE, INR) · 247 trading days loaded."
+      ]
+    },
+    {
+      "domain": "technical",
+      "ticker": "RELIANCE.NS",
+      "as_of": "2026-12-18",
+      "stance": "bearish",
+      "confidence": 0.76,
+      "summary": "Close ₹1,246.00 vs SMA20 ₹1,324.96 / SMA50 ₹1,279.95; RSI(14)=33.4, MACD=bearish, vol=20.0%.",
+      "key_signals": [
+        "SMA20: below (₹1,324.96)",
+        "SMA50: below (₹1,279.95)",
+        "RSI(14): 33.4 | MACD: bearish"
+      ]
+    }
+  ],
+  "research_brief": {
+    "ticker": "RELIANCE.NS",
+    "as_of": "2026-12-18",
+    "bias": "bearish",
+    "conviction": 0.85,
+    "synthesis": "Research Manager synthesis after 2 debate rounds: bias=BEARISH (conviction 0.85). Bullish signals from ['none']; bearish signals from ['fundamental', 'sentiment', 'news', 'technical'].",
+    "upside_catalysts": [
+      "1Y trailing return: -19.32%",
+      "20D momentum: -9.42%",
+      "Momentum mood: -0.93"
+    ],
+    "downside_risks": [
+      "Annualized volatility: 20.0%",
+      "MACD signal: BEARISH | RSI(14): 33.4"
+    ],
+    "debate_turns": [
+      {
+        "round_num": 1,
+        "side": "bull",
+        "argument": "Round 1 Bull thesis for RELIANCE.NS: 0/4 analysts bullish (none). Trailing 1Y return is -19.32%, RSI(14)=33.4, and mood score is -0.93.",
+        "rebuttal_to": null
+      },
+      {
+        "round_num": 1,
+        "side": "bear",
+        "argument": "Round 1 Bear thesis for RELIANCE.NS: Annualized volatility is 20.0% with MACD=BEARISH and 4/4 analysts bearish (fundamental, sentiment, news, technical).",
+        "rebuttal_to": "Round 1 Bull thesis for RELIANCE.NS: 0/4 analysts bullish (none). Trailing 1Y return is -19.32%, RSI(14)=33.4, and mood score is -0.93."
+      },
+      {
+        "round_num": 2,
+        "side": "bull",
+        "argument": "Round 2 Bull rebuttal: 20-day momentum sits at -9.42% vs SMA50 1,279.95; holding risk-capped exposure participates if trend confirms above SMA20 (1,324.96).",
+        "rebuttal_to": "Round 1 Bear thesis for RELIANCE.NS: Annualized volatility is 20.0% with MACD=BEARISH and 4/4 analysts bearish (fundamental, sentiment, news, technical)."
+      },
+      {
+        "round_num": 2,
+        "side": "bear",
+        "argument": "Round 2 Bear rebuttal: Index pullback risk remains elevated when MACD is bearish and vol is 20.0%.",
+        "rebuttal_to": "Round 2 Bull rebuttal: 20-day momentum sits at -9.42% vs SMA50 1,279.95; holding risk-capped exposure participates if trend confirms above SMA20 (1,324.96)."
+      }
+    ]
+  },
+  "trade_proposal": {
+    "ticker": "RELIANCE.NS",
+    "as_of": "2026-12-18",
+    "side": "SELL",
+    "quantity": 40,
+    "estimated_price": 1246.0,
+    "notional_usd": 49840.0,
+    "target_price": 1121.4,
+    "stop_loss": 1320.76,
+    "horizon_days": 20,
+    "rationale": "Derived from BEARISH brief (conviction 0.85)."
+  },
+  "risk_deliberation": {
+    "ticker": "RELIANCE.NS",
+    "opinions": [
+      {
+        "persona": "aggressive",
+        "recommendation": "APPROVE",
+        "suggested_max_qty": 40,
+        "rationale": "Supports capturing conviction upside within hard NAV order cap."
+      },
+      {
+        "persona": "neutral",
+        "recommendation": "APPROVE",
+        "suggested_max_qty": 40,
+        "rationale": "Volatility=20.0%; balances upside with drawdown control."
+      },
+      {
+        "persona": "conservative",
+        "recommendation": "APPROVE",
+        "suggested_max_qty": 40,
+        "rationale": "Caps position tighter due to moderate volatility (20.0%)."
+      }
+    ],
+    "consensus_max_qty": 40,
+    "summary": "Risk consensus max qty=40 shares (aggressive=40, neutral=40, conservative=40)."
+  },
+  "compliance_check": {
+    "status": "PASS",
+    "rules_checked": [
+      "RESTRICTED_LIST",
+      "MAX_ORDER_PCT_OF_NAV",
+      "MAX_SINGLE_POSITION_PCT",
+      "MIN_CASH_BUFFER_PCT"
+    ],
+    "breaches": [],
+    "warnings": []
+  },
+  "allocation_decision": {
+    "ticker": "RELIANCE.NS",
+    "as_of": "2026-12-18",
+    "final_side": "SELL",
+    "final_quantity": 40,
+    "estimated_notional_usd": 49840.0,
+    "status": "PENDING_HUMAN_GATE",
+    "rationale": "Proposed SELL 40 RELIANCE.NS ($49,840.00) after Risk consensus cap (40) and Compliance status (PASS). Routed to Human Fiduciary Gate."
+  },
+  "human_release": {
+    "decision": {
+      "ticker": "RELIANCE.NS",
+      "as_of": "2026-12-18",
+      "final_side": "SELL",
+      "final_quantity": 40,
+      "estimated_notional_usd": 49840.0,
+      "status": "PENDING_HUMAN_GATE",
+      "rationale": "Proposed SELL 40 RELIANCE.NS ($49,840.00) after Risk consensus cap (40) and Compliance status (PASS). Routed to Human Fiduciary Gate."
+    },
+    "approved_by": "Designated Portfolio Officer",
+    "approved_at": "2026-12-19T12:29:29.069154+00:00",
+    "notes": "Awaiting named human officer review and sign-off.",
+    "is_live_order": false
+  },
+  "recon_breaks": []
+}

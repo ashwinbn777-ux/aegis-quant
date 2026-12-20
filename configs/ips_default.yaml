@@ -1,0 +1,22 @@
+# Investment Policy Statement (IPS) — Indian Equities (NSE) Paper Portfolio
+mandate:
+  name: "NIFTY 50 & NSE Multi-Agent Paper Portfolio"
+  base_currency: "INR"
+  starting_cash: 1000000.0
+
+limits:
+  max_single_position_pct: 0.20      # Max 20% of NAV in a single ticker
+  max_order_pct_of_nav: 0.15         # Max 15% of NAV per single order
+  min_cash_buffer_pct: 0.05          # Keep at least 5% cash reserve
+  max_illiquid_pct: 0.15             # Illiquid asset cap
+  restricted_tickers: []             # Hard-blocked tickers
+
+risk_budgets:
+  max_annualized_vol_pct: 0.22
+  max_drawdown_alert_pct: 0.10
+  var_95_daily_limit_pct: 0.03
+
+governance:
+  require_human_fiduciary_gate: true
+  named_fiduciary_role: "Designated Portfolio Officer"
+  allow_autonomous_live_execution: false

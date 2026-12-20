@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" }
+  ],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30,
+      "includeFiles": "{src/**,configs/ips_default.yaml,configs/workflow_config.yaml,configs/nse_mcp_config.json,data/ind_nifty500list.csv,data/NIFTY50_2024_2025.csv,data/NIFTY50_2025_2026.csv,runs/**,web/**}"
+    }
+  }
+}

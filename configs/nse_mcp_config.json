@@ -1,0 +1,15 @@
+{
+  "_comment": "Official NSE India MCP servers (informational & educational use only; no API key required).",
+  "mcpServers": {
+    "nse-bhavcopy": {
+      "url": "https://mcp.nseindia.in/bhavcopy/cm/mcp",
+      "transport": "streamable-http",
+      "description": "End-of-day (EOD) data for 3,500+ listed equities for the last 5 years (21 tools)."
+    },
+    "cm-market": {
+      "url": "https://mcp.nseindia.in/cmmkt/mcp",
+      "transport": "streamable-http",
+      "description": "Near real-time cash market quotes delayed 1-3 minutes (15 tools)."
+    }
+  }
+}

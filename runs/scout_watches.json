@@ -1,0 +1,2318 @@
+{
+  "scanned_at": "2026-12-19T14:38:23.866831+00:00",
+  "universe_size": 12,
+  "top_pick": {
+    "watch_id": "W5D_TRENT_NS_86cb67",
+    "created_at": "2026-12-19T14:38:23.848638+00:00",
+    "ticker": "TRENT.NS",
+    "name": "Trent Ltd.",
+    "exchange": "NSE",
+    "currency": "INR",
+    "data_source": "YAHOO_FINANCE_LIVE",
+    "price": 3195.9,
+    "as_of": "2026-12-18",
+    "score": -41,
+    "outlook": "LIKELY DOWN",
+    "action": "SELL",
+    "confidence": 0.71,
+    "support_5d": 3104.5,
+    "resistance_5d": 3286.3,
+    "suggested_stop_loss": 3341.34,
+    "suggested_target": 2905.02,
+    "tape": {
+      "days": [
+        {
+          "day_num": 1,
+          "date": "2026-12-14",
+          "open": 3267.8,
+          "high": 3267.8,
+          "low": 3151.5,
+          "close": 3164.0,
+          "change_pct": -1.89,
+          "intraday_pct": -3.18,
+          "volume": 620796,
+          "vol_ratio": 0.43,
+          "direction": "DOWN"
+        },
+        {
+          "day_num": 2,
+          "date": "2026-12-15",
+          "open": 3190.0,
+          "high": 3205.5,
+          "low": 3121.3,
+          "close": 3204.2,
+          "change_pct": 1.27,
+          "intraday_pct": 0.45,
+          "volume": 793691,
+          "vol_ratio": 0.55,
+          "direction": "UP"
+        },
+        {
+          "day_num": 3,
+          "date": "2026-12-16",
+          "open": 3176.1,
+          "high": 3188.3,
+          "low": 3104.5,
+          "close": 3155.3,
+          "change_pct": -1.53,
+          "intraday_pct": -0.65,
+          "volume": 1303959,
+          "vol_ratio": 0.9,
+          "direction": "DOWN"
+        },
+        {
+          "day_num": 4,
+          "date": "2026-12-17",
+          "open": 3149.1,
+          "high": 3249.6,
+          "low": 3140.1,
+          "close": 3221.0,
+          "change_pct": 2.08,
+          "intraday_pct": 2.28,
+          "volume": 1047840,
+          "vol_ratio": 0.72,
+          "direction": "UP"
+        },
+        {
+          "day_num": 5,
+          "date": "2026-12-18",
+          "open": 3209.0,
+          "high": 3286.3,
+          "low": 3147.0,
+          "close": 3195.9,
+          "change_pct": -0.78,
+          "intraday_pct": -0.41,
+          "volume": 11116751,
+          "vol_ratio": 7.68,
+          "direction": "DOWN"
+        }
+      ],
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18",
+      "five_day_return_pct": -0.9,
+      "green_days": 2,
+      "red_days": 3,
+      "higher_highs": 2,
+      "higher_lows": 2,
+      "volume_bias": "DISTRIBUTION",
+      "support_5d": 3104.5,
+      "resistance_5d": 3286.3
+    },
+    "factors": [
+      {
+        "name": "5-Day Return",
+        "value": "-0.90%",
+        "score": -10,
+        "signal": "BEARISH"
+      },
+      {
+        "name": "5-Day Structure",
+        "value": "2/5 up \u00b7 HH 2/4 \u00b7 HL 2/4",
+        "score": -8,
+        "signal": "BEARISH"
+      },
+      {
+        "name": "Volume Flow (5D)",
+        "value": "DISTRIBUTION (last 7.68x avg)",
+        "score": -15,
+        "signal": "BEARISH"
+      },
+      {
+        "name": "SMA 20 / 50 Trend",
+        "value": "\u20b93,276.59 / \u20b93,106.80",
+        "score": -8,
+        "signal": "BEARISH"
+      },
+      {
+        "name": "MACD Momentum",
+        "value": "+20.45 vs +48.92",
+        "score": -15,
+        "signal": "BEARISH"
+      },
+      {
+        "name": "RSI(14)",
+        "value": "48.9",
+        "score": 15,
+        "signal": "BULLISH"
+      }
+    ],
+    "objections": [
+      "Elevated 20d realized volatility (27.6%) increases whipsaw risk.",
+      "5-day volume was heavier on red days (distribution pattern).",
+      "Price sits below SMA20 (\u20b93,276.59), acting as immediate overhead resistance.",
+      "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+    ],
+    "team_reports": [
+      {
+        "role": "Market Discovery Scout",
+        "badge": "SCOUT",
+        "summary": "Selected TRENT.NS (Trent Ltd.) from live NSE universe with factor conviction score -41/100 (YAHOO_FINANCE_LIVE)."
+      },
+      {
+        "role": "5-Day Tape Watcher",
+        "badge": "WATCHER",
+        "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -0.90% net move, 2 green / 3 red, range \u20b93,104.50\u2013\u20b93,286.30."
+      },
+      {
+        "role": "Key-Factor Analyst",
+        "badge": "ANALYST",
+        "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 48.9, MACD BEARISH, vol 27.6%, No live P/E in quote feed."
+      },
+      {
+        "role": "Devil's Advocate Challenger",
+        "badge": "CHALLENGER",
+        "summary": "Elevated 20d realized volatility (27.6%) increases whipsaw risk."
+      },
+      {
+        "role": "Chief Research Strategist",
+        "badge": "STRATEGIST",
+        "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -41/100, confidence 71%). Watch support \u20b93,104.50 and resistance \u20b93,286.30."
+      }
+    ],
+    "indicators": {
+      "sma_20": 3276.59,
+      "sma_50": 3106.8,
+      "rsi_14": 48.89,
+      "macd_signal": "bearish",
+      "annualized_volatility": 0.2755,
+      "roc_20d": -0.009,
+      "pe_ratio": null
+    },
+    "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+  },
+  "leaderboard": [
+    {
+      "watch_id": "W5D_TRENT_NS_86cb67",
+      "created_at": "2026-12-19T14:38:23.848638+00:00",
+      "ticker": "TRENT.NS",
+      "name": "Trent Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 3195.9,
+      "as_of": "2026-12-18",
+      "score": -41,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.71,
+      "support_5d": 3104.5,
+      "resistance_5d": 3286.3,
+      "suggested_stop_loss": 3341.34,
+      "suggested_target": 2905.02,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 3267.8,
+            "high": 3267.8,
+            "low": 3151.5,
+            "close": 3164.0,
+            "change_pct": -1.89,
+            "intraday_pct": -3.18,
+            "volume": 620796,
+            "vol_ratio": 0.43,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 3190.0,
+            "high": 3205.5,
+            "low": 3121.3,
+            "close": 3204.2,
+            "change_pct": 1.27,
+            "intraday_pct": 0.45,
+            "volume": 793691,
+            "vol_ratio": 0.55,
+            "direction": "UP"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 3176.1,
+            "high": 3188.3,
+            "low": 3104.5,
+            "close": 3155.3,
+            "change_pct": -1.53,
+            "intraday_pct": -0.65,
+            "volume": 1303959,
+            "vol_ratio": 0.9,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 3149.1,
+            "high": 3249.6,
+            "low": 3140.1,
+            "close": 3221.0,
+            "change_pct": 2.08,
+            "intraday_pct": 2.28,
+            "volume": 1047840,
+            "vol_ratio": 0.72,
+            "direction": "UP"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 3209.0,
+            "high": 3286.3,
+            "low": 3147.0,
+            "close": 3195.9,
+            "change_pct": -0.78,
+            "intraday_pct": -0.41,
+            "volume": 11116751,
+            "vol_ratio": 7.68,
+            "direction": "DOWN"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -0.9,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 2,
+        "higher_lows": 2,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 3104.5,
+        "resistance_5d": 3286.3
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-0.90%",
+          "score": -10,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 2/4 \u00b7 HL 2/4",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 7.68x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b93,276.59 / \u20b93,106.80",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+20.45 vs +48.92",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "48.9",
+          "score": 15,
+          "signal": "BULLISH"
+        }
+      ],
+      "objections": [
+        "Elevated 20d realized volatility (27.6%) increases whipsaw risk.",
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Price sits below SMA20 (\u20b93,276.59), acting as immediate overhead resistance.",
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected TRENT.NS (Trent Ltd.) from live NSE universe with factor conviction score -41/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -0.90% net move, 2 green / 3 red, range \u20b93,104.50\u2013\u20b93,286.30."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 48.9, MACD BEARISH, vol 27.6%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Elevated 20d realized volatility (27.6%) increases whipsaw risk."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -41/100, confidence 71%). Watch support \u20b93,104.50 and resistance \u20b93,286.30."
+        }
+      ],
+      "indicators": {
+        "sma_20": 3276.59,
+        "sma_50": 3106.8,
+        "rsi_14": 48.89,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.2755,
+        "roc_20d": -0.009,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_LT_NS_b29289",
+      "created_at": "2026-12-19T12:32:19.926732+00:00",
+      "ticker": "LT.NS",
+      "name": "Larsen & Toubro Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 4324.8,
+      "as_of": "2026-12-18",
+      "score": 85,
+      "outlook": "LIKELY UP",
+      "action": "BUY",
+      "confidence": 0.84,
+      "support_5d": 4151.4,
+      "resistance_5d": 4358.5,
+      "suggested_stop_loss": 4151.4,
+      "suggested_target": 4656.16,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 4167.3,
+            "high": 4196.0,
+            "low": 4151.4,
+            "close": 4175.5,
+            "change_pct": 0.29,
+            "intraday_pct": 0.2,
+            "volume": 977267,
+            "vol_ratio": 0.55,
+            "direction": "UP"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 4212.4,
+            "high": 4270.0,
+            "low": 4161.7,
+            "close": 4261.0,
+            "change_pct": 2.05,
+            "intraday_pct": 1.15,
+            "volume": 3204156,
+            "vol_ratio": 1.81,
+            "direction": "UP"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 4265.9,
+            "high": 4357.9,
+            "low": 4265.0,
+            "close": 4290.0,
+            "change_pct": 0.68,
+            "intraday_pct": 0.56,
+            "volume": 3856181,
+            "vol_ratio": 2.18,
+            "direction": "UP"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 4290.0,
+            "high": 4295.0,
+            "low": 4237.0,
+            "close": 4290.0,
+            "change_pct": 0.0,
+            "intraday_pct": 0.0,
+            "volume": 1489158,
+            "vol_ratio": 0.84,
+            "direction": "FLAT"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 4330.0,
+            "high": 4358.5,
+            "low": 4285.5,
+            "close": 4324.8,
+            "change_pct": 0.81,
+            "intraday_pct": -0.12,
+            "volume": 1996623,
+            "vol_ratio": 1.13,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": 3.87,
+        "green_days": 4,
+        "red_days": 1,
+        "higher_highs": 3,
+        "higher_lows": 3,
+        "volume_bias": "ACCUMULATION",
+        "support_5d": 4151.4,
+        "resistance_5d": 4358.5
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "+3.87%",
+          "score": 20,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "4/5 up \u00b7 HH 3/4 \u00b7 HL 3/4",
+          "score": 15,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "ACCUMULATION (last 1.13x avg)",
+          "score": 15,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b94,172.70 / \u20b93,989.83",
+          "score": 20,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+67.28 vs +58.52",
+          "score": 15,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "69.7",
+          "score": 0,
+          "signal": "NEUTRAL"
+        }
+      ],
+      "objections": [
+        "RSI(14) at 69.7 is stretched near overbought territory; pullback risk before next leg up."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected LT.NS (Larsen & Toubro Ltd.) from live NSE universe with factor conviction score +85/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): +3.87% net move, 4 green / 1 red, range \u20b94,151.40\u2013\u20b94,358.50."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: ACCUMULATION volume flow, RSI 69.7, MACD BULLISH, vol 18.5%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "RSI(14) at 69.7 is stretched near overbought territory; pullback risk before next leg up."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY UP \u2192 Recommend BUY (score +85/100, confidence 84%). Watch support \u20b94,151.40 and resistance \u20b94,358.50."
+        }
+      ],
+      "indicators": {
+        "sma_20": 4172.7,
+        "sma_50": 3989.83,
+        "rsi_14": 69.71,
+        "macd_signal": "bullish",
+        "annualized_volatility": 0.1846,
+        "roc_20d": 0.027,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_INFY_NS_bb9c44",
+      "created_at": "2026-12-19T12:32:18.709999+00:00",
+      "ticker": "INFY.NS",
+      "name": "Infosys Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 1098.9,
+      "as_of": "2026-12-18",
+      "score": -83,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.84,
+      "support_5d": 1087.8,
+      "resistance_5d": 1205.7,
+      "suggested_stop_loss": 1205.7,
+      "suggested_target": 910.26,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 1195.8,
+            "high": 1205.7,
+            "low": 1179.4,
+            "close": 1189.2,
+            "change_pct": -1.23,
+            "intraday_pct": -0.55,
+            "volume": 13591758,
+            "vol_ratio": 1.09,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 1184.5,
+            "high": 1187.0,
+            "low": 1164.1,
+            "close": 1164.1,
+            "change_pct": -2.11,
+            "intraday_pct": -1.72,
+            "volume": 8543085,
+            "vol_ratio": 0.68,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 1155.5,
+            "high": 1155.5,
+            "low": 1117.1,
+            "close": 1127.8,
+            "change_pct": -3.12,
+            "intraday_pct": -2.4,
+            "volume": 11682131,
+            "vol_ratio": 0.93,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 1105.0,
+            "high": 1117.5,
+            "low": 1093.4,
+            "close": 1095.2,
+            "change_pct": -2.89,
+            "intraday_pct": -0.89,
+            "volume": 9905685,
+            "vol_ratio": 0.79,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 1098.2,
+            "high": 1109.0,
+            "low": 1087.8,
+            "close": 1098.9,
+            "change_pct": 0.34,
+            "intraday_pct": 0.06,
+            "volume": 10260690,
+            "vol_ratio": 0.82,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -8.73,
+        "green_days": 1,
+        "red_days": 4,
+        "higher_highs": 0,
+        "higher_lows": 0,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 1087.8,
+        "resistance_5d": 1205.7
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-8.73%",
+          "score": -20,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "1/5 up \u00b7 HH 0/4 \u00b7 HL 0/4",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 0.82x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b91,165.84 / \u20b91,140.47",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "-0.61 vs +12.56",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "39.7",
+          "score": -10,
+          "signal": "BEARISH"
+        }
+      ],
+      "objections": [
+        "Elevated 20d realized volatility (37.3%) increases whipsaw risk.",
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Price sits below SMA20 (\u20b91,165.84), acting as immediate overhead resistance."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected INFY.NS (Infosys Ltd.) from live NSE universe with factor conviction score -83/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -8.73% net move, 1 green / 4 red, range \u20b91,087.80\u2013\u20b91,205.70."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 39.7, MACD BEARISH, vol 37.3%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Elevated 20d realized volatility (37.3%) increases whipsaw risk."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -83/100, confidence 84%). Watch support \u20b91,087.80 and resistance \u20b91,205.70."
+        }
+      ],
+      "indicators": {
+        "sma_20": 1165.84,
+        "sma_50": 1140.47,
+        "rsi_14": 39.71,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.3731,
+        "roc_20d": 0.0064,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_RELIANCE_NS_75736d",
+      "created_at": "2026-12-19T12:32:17.831689+00:00",
+      "ticker": "RELIANCE.NS",
+      "name": "Reliance Industries Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 1246.0,
+      "as_of": "2026-12-18",
+      "score": -68,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.8,
+      "support_5d": 1227.3,
+      "resistance_5d": 1294.1,
+      "suggested_stop_loss": 1299.44,
+      "suggested_target": 1139.12,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 1285.5,
+            "high": 1294.1,
+            "low": 1276.8,
+            "close": 1283.7,
+            "change_pct": -0.08,
+            "intraday_pct": -0.14,
+            "volume": 8438357,
+            "vol_ratio": 0.5,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 1285.6,
+            "high": 1289.9,
+            "low": 1270.3,
+            "close": 1271.0,
+            "change_pct": -0.99,
+            "intraday_pct": -1.14,
+            "volume": 15662739,
+            "vol_ratio": 0.93,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 1268.5,
+            "high": 1273.5,
+            "low": 1238.0,
+            "close": 1240.0,
+            "change_pct": -2.44,
+            "intraday_pct": -2.25,
+            "volume": 11259477,
+            "vol_ratio": 0.67,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 1241.1,
+            "high": 1247.2,
+            "low": 1227.3,
+            "close": 1244.0,
+            "change_pct": 0.32,
+            "intraday_pct": 0.23,
+            "volume": 18112153,
+            "vol_ratio": 1.07,
+            "direction": "UP"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 1247.9,
+            "high": 1261.0,
+            "low": 1239.2,
+            "close": 1246.0,
+            "change_pct": 0.16,
+            "intraday_pct": -0.15,
+            "volume": 14151721,
+            "vol_ratio": 0.84,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -3.01,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 1,
+        "higher_lows": 1,
+        "volume_bias": "BALANCED",
+        "support_5d": 1227.3,
+        "resistance_5d": 1294.1
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-3.01%",
+          "score": -20,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 1/4 \u00b7 HL 1/4",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "BALANCED (last 0.84x avg)",
+          "score": 0,
+          "signal": "NEUTRAL"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b91,324.96 / \u20b91,279.95",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "-15.50 vs -0.35",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "33.4",
+          "score": -10,
+          "signal": "BEARISH"
+        }
+      ],
+      "objections": [
+        "RSI(14) at 33.4 shows persistent weakness \u2014 wait for reversal confirmation.",
+        "Price sits below SMA20 (\u20b91,324.96), acting as immediate overhead resistance."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected RELIANCE.NS (Reliance Industries Ltd.) from live NSE universe with factor conviction score -68/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -3.01% net move, 2 green / 3 red, range \u20b91,227.30\u2013\u20b91,294.10."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: BALANCED volume flow, RSI 33.4, MACD BEARISH, vol 20.0%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "RSI(14) at 33.4 shows persistent weakness \u2014 wait for reversal confirmation."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -68/100, confidence 80%). Watch support \u20b91,227.30 and resistance \u20b91,294.10."
+        }
+      ],
+      "indicators": {
+        "sma_20": 1324.96,
+        "sma_50": 1279.95,
+        "rsi_14": 33.38,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.1997,
+        "roc_20d": -0.0942,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_BHARTIARTL_NS_9820d1",
+      "created_at": "2026-12-19T12:32:20.182246+00:00",
+      "ticker": "BHARTIARTL.NS",
+      "name": "Bharti Airtel Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 2002.4,
+      "as_of": "2026-12-18",
+      "score": -66,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.8,
+      "support_5d": 1984.0,
+      "resistance_5d": 2044.5,
+      "suggested_stop_loss": 2050.8,
+      "suggested_target": 1905.6,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 2022.0,
+            "high": 2022.0,
+            "low": 1993.3,
+            "close": 2016.3,
+            "change_pct": -0.38,
+            "intraday_pct": -0.28,
+            "volume": 3050770,
+            "vol_ratio": 0.49,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 2022.9,
+            "high": 2044.5,
+            "low": 2003.5,
+            "close": 2021.2,
+            "change_pct": 0.24,
+            "intraday_pct": -0.08,
+            "volume": 6209892,
+            "vol_ratio": 0.99,
+            "direction": "UP"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 2004.6,
+            "high": 2022.1,
+            "low": 2002.5,
+            "close": 2020.8,
+            "change_pct": -0.02,
+            "intraday_pct": 0.81,
+            "volume": 3069953,
+            "vol_ratio": 0.49,
+            "direction": "FLAT"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 2023.8,
+            "high": 2040.0,
+            "low": 1998.2,
+            "close": 2038.0,
+            "change_pct": 0.85,
+            "intraday_pct": 0.7,
+            "volume": 3718708,
+            "vol_ratio": 0.59,
+            "direction": "UP"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 2033.7,
+            "high": 2037.0,
+            "low": 1984.0,
+            "close": 2002.4,
+            "change_pct": -1.75,
+            "intraday_pct": -1.54,
+            "volume": 16147158,
+            "vol_ratio": 2.58,
+            "direction": "DOWN"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -1.07,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 2,
+        "higher_lows": 1,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 1984.0,
+        "resistance_5d": 2044.5
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-1.07%",
+          "score": -10,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 2/4 \u00b7 HL 1/4",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 2.58x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b92,060.85 / \u20b92,007.62",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "-6.38 vs +4.11",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "43.3",
+          "score": -10,
+          "signal": "BEARISH"
+        }
+      ],
+      "objections": [
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Price sits below SMA20 (\u20b92,060.85), acting as immediate overhead resistance."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected BHARTIARTL.NS (Bharti Airtel Ltd.) from live NSE universe with factor conviction score -66/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -1.07% net move, 2 green / 3 red, range \u20b91,984.00\u2013\u20b92,044.50."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 43.3, MACD BEARISH, vol 22.4%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "5-day volume was heavier on red days (distribution pattern)."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -66/100, confidence 80%). Watch support \u20b91,984.00 and resistance \u20b92,044.50."
+        }
+      ],
+      "indicators": {
+        "sma_20": 2060.85,
+        "sma_50": 2007.62,
+        "rsi_14": 43.28,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.2245,
+        "roc_20d": -0.066,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_TCS_NS_e89b3c",
+      "created_at": "2026-12-19T12:32:18.164495+00:00",
+      "ticker": "TCS.NS",
+      "name": "Tata Consultancy Services",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 2540.0,
+      "as_of": "2026-12-18",
+      "score": -58,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.77,
+      "support_5d": 2468.3,
+      "resistance_5d": 2671.8,
+      "suggested_stop_loss": 2702.8,
+      "suggested_target": 2214.4,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 2628.0,
+            "high": 2645.4,
+            "low": 2602.1,
+            "close": 2614.5,
+            "change_pct": -1.21,
+            "intraday_pct": -0.51,
+            "volume": 2379418,
+            "vol_ratio": 0.59,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 2637.0,
+            "high": 2671.8,
+            "low": 2597.7,
+            "close": 2630.0,
+            "change_pct": 0.59,
+            "intraday_pct": -0.27,
+            "volume": 3070319,
+            "vol_ratio": 0.76,
+            "direction": "UP"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 2610.0,
+            "high": 2621.3,
+            "low": 2562.1,
+            "close": 2562.1,
+            "change_pct": -2.58,
+            "intraday_pct": -1.84,
+            "volume": 4094362,
+            "vol_ratio": 1.01,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 2525.0,
+            "high": 2560.0,
+            "low": 2482.0,
+            "close": 2495.0,
+            "change_pct": -2.62,
+            "intraday_pct": -1.19,
+            "volume": 3840133,
+            "vol_ratio": 0.95,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 2511.0,
+            "high": 2540.0,
+            "low": 2468.3,
+            "close": 2540.0,
+            "change_pct": 1.8,
+            "intraday_pct": 1.15,
+            "volume": 4418554,
+            "vol_ratio": 1.09,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -4.03,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 1,
+        "higher_lows": 0,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 2468.3,
+        "resistance_5d": 2671.8
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-4.03%",
+          "score": -20,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 1/4 \u00b7 HL 0/4",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 1.09x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b92,577.15 / \u20b92,472.62",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+32.52 vs +49.22",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "49.7",
+          "score": 15,
+          "signal": "BULLISH"
+        }
+      ],
+      "objections": [
+        "Elevated 20d realized volatility (38.4%) increases whipsaw risk.",
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Price sits below SMA20 (\u20b92,577.15), acting as immediate overhead resistance.",
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected TCS.NS (Tata Consultancy Services) from live NSE universe with factor conviction score -58/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -4.03% net move, 2 green / 3 red, range \u20b92,468.30\u2013\u20b92,671.80."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 49.7, MACD BEARISH, vol 38.4%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Elevated 20d realized volatility (38.4%) increases whipsaw risk."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -58/100, confidence 77%). Watch support \u20b92,468.30 and resistance \u20b92,671.80."
+        }
+      ],
+      "indicators": {
+        "sma_20": 2577.15,
+        "sma_50": 2472.62,
+        "rsi_14": 49.73,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.3836,
+        "roc_20d": 0.0842,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_ICICIBANK_NS_0944bc",
+      "created_at": "2026-12-19T12:32:19.029097+00:00",
+      "ticker": "ICICIBANK.NS",
+      "name": "ICICI Bank Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 1636.3,
+      "as_of": "2026-12-18",
+      "score": -51,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.74,
+      "support_5d": 1630.1,
+      "resistance_5d": 1683.0,
+      "suggested_stop_loss": 1683.0,
+      "suggested_target": 1551.66,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 1679.0,
+            "high": 1682.9,
+            "low": 1663.6,
+            "close": 1678.4,
+            "change_pct": 0.26,
+            "intraday_pct": -0.04,
+            "volume": 6989563,
+            "vol_ratio": 0.52,
+            "direction": "UP"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 1678.4,
+            "high": 1683.0,
+            "low": 1655.2,
+            "close": 1667.5,
+            "change_pct": -0.65,
+            "intraday_pct": -0.65,
+            "volume": 13580607,
+            "vol_ratio": 1.0,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 1654.6,
+            "high": 1658.8,
+            "low": 1633.3,
+            "close": 1633.3,
+            "change_pct": -2.05,
+            "intraday_pct": -1.29,
+            "volume": 7981583,
+            "vol_ratio": 0.59,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 1638.9,
+            "high": 1665.0,
+            "low": 1630.1,
+            "close": 1659.5,
+            "change_pct": 1.6,
+            "intraday_pct": 1.26,
+            "volume": 13097586,
+            "vol_ratio": 0.97,
+            "direction": "UP"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 1659.5,
+            "high": 1659.5,
+            "low": 1636.3,
+            "close": 1636.3,
+            "change_pct": -1.4,
+            "intraday_pct": -1.4,
+            "volume": 8801057,
+            "vol_ratio": 0.65,
+            "direction": "DOWN"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -2.25,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 2,
+        "higher_lows": 1,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 1630.1,
+        "resistance_5d": 1683.0
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-2.25%",
+          "score": -20,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 2/4 \u00b7 HL 1/4",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 0.65x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b91,647.50 / \u20b91,527.66",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+32.84 vs +42.90",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "54.1",
+          "score": 15,
+          "signal": "BULLISH"
+        }
+      ],
+      "objections": [
+        "Elevated 20d realized volatility (33.0%) increases whipsaw risk.",
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Price sits below SMA20 (\u20b91,647.50), acting as immediate overhead resistance.",
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected ICICIBANK.NS (ICICI Bank Ltd.) from live NSE universe with factor conviction score -51/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -2.25% net move, 2 green / 3 red, range \u20b91,630.10\u2013\u20b91,683.00."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 54.1, MACD BEARISH, vol 33.0%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Elevated 20d realized volatility (33.0%) increases whipsaw risk."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -51/100, confidence 74%). Watch support \u20b91,630.10 and resistance \u20b91,683.00."
+        }
+      ],
+      "indicators": {
+        "sma_20": 1647.5,
+        "sma_50": 1527.66,
+        "rsi_14": 54.14,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.3301,
+        "roc_20d": 0.017,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_SBIN_NS_2f459b",
+      "created_at": "2026-12-19T12:32:19.284218+00:00",
+      "ticker": "SBIN.NS",
+      "name": "State Bank of India",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 1112.0,
+      "as_of": "2026-12-18",
+      "score": -51,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.74,
+      "support_5d": 1070.7,
+      "resistance_5d": 1137.7,
+      "suggested_stop_loss": 1165.6,
+      "suggested_target": 1004.8,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 1135.0,
+            "high": 1137.7,
+            "low": 1115.4,
+            "close": 1127.1,
+            "change_pct": -1.22,
+            "intraday_pct": -0.7,
+            "volume": 12193815,
+            "vol_ratio": 1.08,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 1124.0,
+            "high": 1128.9,
+            "low": 1117.5,
+            "close": 1119.4,
+            "change_pct": -0.68,
+            "intraday_pct": -0.41,
+            "volume": 8577712,
+            "vol_ratio": 0.76,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 1112.0,
+            "high": 1121.6,
+            "low": 1073.0,
+            "close": 1074.0,
+            "change_pct": -4.06,
+            "intraday_pct": -3.42,
+            "volume": 21721125,
+            "vol_ratio": 1.92,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 1074.0,
+            "high": 1092.8,
+            "low": 1070.7,
+            "close": 1082.8,
+            "change_pct": 0.82,
+            "intraday_pct": 0.82,
+            "volume": 7805318,
+            "vol_ratio": 0.69,
+            "direction": "UP"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 1086.1,
+            "high": 1112.0,
+            "low": 1075.5,
+            "close": 1112.0,
+            "change_pct": 2.7,
+            "intraday_pct": 2.38,
+            "volume": 13244651,
+            "vol_ratio": 1.17,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -2.54,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 1,
+        "higher_lows": 2,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 1070.7,
+        "resistance_5d": 1137.7
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-2.54%",
+          "score": -20,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 1/4 \u00b7 HL 2/4",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 1.17x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b91,127.26 / \u20b91,051.13",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+10.70 vs +20.41",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "52.8",
+          "score": 15,
+          "signal": "BULLISH"
+        }
+      ],
+      "objections": [
+        "Elevated 20d realized volatility (28.2%) increases whipsaw risk.",
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Price sits below SMA20 (\u20b91,127.26), acting as immediate overhead resistance.",
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected SBIN.NS (State Bank of India) from live NSE universe with factor conviction score -51/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -2.54% net move, 2 green / 3 red, range \u20b91,070.70\u2013\u20b91,137.70."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 52.8, MACD BEARISH, vol 28.2%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Elevated 20d realized volatility (28.2%) increases whipsaw risk."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -51/100, confidence 74%). Watch support \u20b91,070.70 and resistance \u20b91,137.70."
+        }
+      ],
+      "indicators": {
+        "sma_20": 1127.26,
+        "sma_50": 1051.13,
+        "rsi_14": 52.75,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.2825,
+        "roc_20d": -0.0381,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_IDX_NSEI_b846e3",
+      "created_at": "2026-12-19T12:32:20.580266+00:00",
+      "ticker": "^NSEI",
+      "name": "NIFTY 50 Index (NSE CSV + Yahoo)",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "NSE_CSV (2024\u20132026)",
+      "price": 25728.55,
+      "as_of": "2026-12-18",
+      "score": -48,
+      "outlook": "LIKELY DOWN",
+      "action": "SELL",
+      "confidence": 0.73,
+      "support_5d": 25455.9,
+      "resistance_5d": 26050.2,
+      "suggested_stop_loss": 26243.12,
+      "suggested_target": 24699.41,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 25989.15,
+            "high": 26046.4,
+            "low": 25798.1,
+            "close": 25931.5,
+            "change_pct": 0.04,
+            "intraday_pct": -0.22,
+            "volume": 236120254,
+            "vol_ratio": 0.67,
+            "direction": "FLAT"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 26017.2,
+            "high": 26050.2,
+            "low": 25815.25,
+            "close": 25900.6,
+            "change_pct": -0.12,
+            "intraday_pct": -0.45,
+            "volume": 267881859,
+            "vol_ratio": 0.76,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 25791.15,
+            "high": 25880.4,
+            "low": 25637.0,
+            "close": 25666.7,
+            "change_pct": -0.9,
+            "intraday_pct": -0.48,
+            "volume": 262854467,
+            "vol_ratio": 0.75,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 25596.2,
+            "high": 25679.65,
+            "low": 25455.9,
+            "close": 25660.25,
+            "change_pct": -0.03,
+            "intraday_pct": 0.25,
+            "volume": 261835426,
+            "vol_ratio": 0.74,
+            "direction": "FLAT"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 25709.6,
+            "high": 25819.6,
+            "low": 25543.3,
+            "close": 25728.55,
+            "change_pct": 0.27,
+            "intraday_pct": 0.07,
+            "volume": 409263110,
+            "vol_ratio": 1.16,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -0.75,
+        "green_days": 1,
+        "red_days": 4,
+        "higher_highs": 2,
+        "higher_lows": 2,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 25455.9,
+        "resistance_5d": 26050.2
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-0.75%",
+          "score": -10,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "1/5 up \u00b7 HH 2/4 \u00b7 HL 2/4",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 1.16x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b925,793.56 / \u20b924,551.68",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+284.45 vs +386.97",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "56.9",
+          "score": 15,
+          "signal": "BULLISH"
+        }
+      ],
+      "objections": [
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Price sits below SMA20 (\u20b925,793.56), acting as immediate overhead resistance.",
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected ^NSEI (NIFTY 50 Index (NSE CSV + Yahoo)) from live NSE universe with factor conviction score -48/100 (NSE_CSV (2024\u20132026))."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -0.75% net move, 1 green / 4 red, range \u20b925,455.90\u2013\u20b926,050.20."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 56.9, MACD BEARISH, vol 15.6%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "5-day volume was heavier on red days (distribution pattern)."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY DOWN \u2192 Recommend SELL (score -48/100, confidence 73%). Watch support \u20b925,455.90 and resistance \u20b926,050.20."
+        }
+      ],
+      "indicators": {
+        "sma_20": 25793.56,
+        "sma_50": 24551.68,
+        "rsi_14": 56.88,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.156,
+        "roc_20d": 0.0084,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_KOTAKBANK_NS_6a7808",
+      "created_at": "2026-12-19T12:32:20.540592+00:00",
+      "ticker": "KOTAKBANK.NS",
+      "name": "Kotak Mahindra Bank Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 520.85,
+      "as_of": "2026-12-18",
+      "score": 43,
+      "outlook": "LIKELY UP",
+      "action": "BUY",
+      "confidence": 0.71,
+      "support_5d": 512.9,
+      "resistance_5d": 527.5,
+      "suggested_stop_loss": 509.17,
+      "suggested_target": 544.21,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 523.9,
+            "high": 525.6,
+            "low": 515.0,
+            "close": 522.4,
+            "change_pct": 0.37,
+            "intraday_pct": -0.29,
+            "volume": 9389567,
+            "vol_ratio": 0.63,
+            "direction": "UP"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 525.0,
+            "high": 525.0,
+            "low": 513.2,
+            "close": 516.2,
+            "change_pct": -1.19,
+            "intraday_pct": -1.68,
+            "volume": 11142750,
+            "vol_ratio": 0.74,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 516.3,
+            "high": 522.85,
+            "low": 512.9,
+            "close": 517.0,
+            "change_pct": 0.15,
+            "intraday_pct": 0.14,
+            "volume": 14747300,
+            "vol_ratio": 0.98,
+            "direction": "UP"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 518.5,
+            "high": 522.5,
+            "low": 514.8,
+            "close": 518.9,
+            "change_pct": 0.37,
+            "intraday_pct": 0.08,
+            "volume": 10194677,
+            "vol_ratio": 0.68,
+            "direction": "UP"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 521.0,
+            "high": 527.5,
+            "low": 517.0,
+            "close": 520.85,
+            "change_pct": 0.38,
+            "intraday_pct": -0.03,
+            "volume": 14090559,
+            "vol_ratio": 0.94,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": 0.07,
+        "green_days": 4,
+        "red_days": 1,
+        "higher_highs": 1,
+        "higher_lows": 2,
+        "volume_bias": "ACCUMULATION",
+        "support_5d": 512.9,
+        "resistance_5d": 527.5
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "+0.07%",
+          "score": 0,
+          "signal": "NEUTRAL"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "4/5 up \u00b7 HH 1/4 \u00b7 HL 2/4",
+          "score": 8,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "ACCUMULATION (last 0.94x avg)",
+          "score": 15,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b9516.06 / \u20b9482.19",
+          "score": 20,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+10.47 vs +12.86",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "61.2",
+          "score": 15,
+          "signal": "BULLISH"
+        }
+      ],
+      "objections": [
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected KOTAKBANK.NS (Kotak Mahindra Bank Ltd.) from live NSE universe with factor conviction score +43/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): +0.07% net move, 4 green / 1 red, range \u20b9512.90\u2013\u20b9527.50."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: ACCUMULATION volume flow, RSI 61.2, MACD BEARISH, vol 23.8%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: LIKELY UP \u2192 Recommend BUY (score +43/100, confidence 71%). Watch support \u20b9512.90 and resistance \u20b9527.50."
+        }
+      ],
+      "indicators": {
+        "sma_20": 516.06,
+        "sma_50": 482.19,
+        "rsi_14": 61.25,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.2382,
+        "roc_20d": 0.0355,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_ITC_NS_6cec06",
+      "created_at": "2026-12-19T12:32:19.594383+00:00",
+      "ticker": "ITC.NS",
+      "name": "ITC Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 305.0,
+      "as_of": "2026-12-18",
+      "score": 27,
+      "outlook": "SIDEWAYS / MIXED",
+      "action": "HOLD",
+      "confidence": 0.64,
+      "support_5d": 292.2,
+      "resistance_5d": 306.6,
+      "suggested_stop_loss": 292.2,
+      "suggested_target": 306.6,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 305.5,
+            "high": 306.6,
+            "low": 299.1,
+            "close": 300.6,
+            "change_pct": -1.6,
+            "intraday_pct": -1.6,
+            "volume": 11094716,
+            "vol_ratio": 0.66,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 302.0,
+            "high": 302.5,
+            "low": 296.95,
+            "close": 299.1,
+            "change_pct": -0.5,
+            "intraday_pct": -0.96,
+            "volume": 12510544,
+            "vol_ratio": 0.74,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 297.0,
+            "high": 300.95,
+            "low": 297.0,
+            "close": 298.7,
+            "change_pct": -0.13,
+            "intraday_pct": 0.57,
+            "volume": 9748306,
+            "vol_ratio": 0.58,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 297.9,
+            "high": 304.4,
+            "low": 292.2,
+            "close": 304.4,
+            "change_pct": 1.91,
+            "intraday_pct": 2.18,
+            "volume": 21540025,
+            "vol_ratio": 1.28,
+            "direction": "UP"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 303.4,
+            "high": 305.65,
+            "low": 299.2,
+            "close": 305.0,
+            "change_pct": 0.2,
+            "intraday_pct": 0.53,
+            "volume": 22828162,
+            "vol_ratio": 1.35,
+            "direction": "UP"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": -0.16,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 2,
+        "higher_lows": 2,
+        "volume_bias": "ACCUMULATION",
+        "support_5d": 292.2,
+        "resistance_5d": 306.6
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "-0.16%",
+          "score": 0,
+          "signal": "NEUTRAL"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 2/4 \u00b7 HL 2/4",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "ACCUMULATION (last 1.35x avg)",
+          "score": 15,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b9303.29 / \u20b9284.23",
+          "score": 20,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+4.42 vs +5.70",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "59.9",
+          "score": 15,
+          "signal": "BULLISH"
+        }
+      ],
+      "objections": [
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected ITC.NS (ITC Ltd.) from live NSE universe with factor conviction score +27/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): -0.16% net move, 2 green / 3 red, range \u20b9292.20\u2013\u20b9306.60."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: ACCUMULATION volume flow, RSI 59.9, MACD BEARISH, vol 19.8%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: SIDEWAYS / MIXED \u2192 Recommend HOLD (score +27/100, confidence 64%). Watch support \u20b9292.20 and resistance \u20b9306.60."
+        }
+      ],
+      "indicators": {
+        "sma_20": 303.29,
+        "sma_50": 284.23,
+        "rsi_14": 59.88,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.1978,
+        "roc_20d": 0.0133,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    },
+    {
+      "watch_id": "W5D_HDFCBANK_NS_7b5172",
+      "created_at": "2026-12-19T12:32:18.381612+00:00",
+      "ticker": "HDFCBANK.NS",
+      "name": "HDFC Bank Ltd.",
+      "exchange": "NSE",
+      "currency": "INR",
+      "data_source": "YAHOO_FINANCE_LIVE",
+      "price": 876.45,
+      "as_of": "2026-12-18",
+      "score": -8,
+      "outlook": "SIDEWAYS / MIXED",
+      "action": "HOLD",
+      "confidence": 0.54,
+      "support_5d": 858.0,
+      "resistance_5d": 886.3,
+      "suggested_stop_loss": 858.0,
+      "suggested_target": 886.3,
+      "tape": {
+        "days": [
+          {
+            "day_num": 1,
+            "date": "2026-12-14",
+            "open": 874.55,
+            "high": 879.9,
+            "low": 865.05,
+            "close": 875.0,
+            "change_pct": 0.85,
+            "intraday_pct": 0.05,
+            "volume": 14578449,
+            "vol_ratio": 0.43,
+            "direction": "UP"
+          },
+          {
+            "day_num": 2,
+            "date": "2026-12-15",
+            "open": 878.0,
+            "high": 886.3,
+            "low": 874.1,
+            "close": 874.2,
+            "change_pct": -0.09,
+            "intraday_pct": -0.43,
+            "volume": 32269342,
+            "vol_ratio": 0.96,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 3,
+            "date": "2026-12-16",
+            "open": 869.3,
+            "high": 880.6,
+            "low": 868.45,
+            "close": 879.0,
+            "change_pct": 0.55,
+            "intraday_pct": 1.12,
+            "volume": 18040741,
+            "vol_ratio": 0.54,
+            "direction": "UP"
+          },
+          {
+            "day_num": 4,
+            "date": "2026-12-17",
+            "open": 872.45,
+            "high": 878.05,
+            "low": 858.0,
+            "close": 877.5,
+            "change_pct": -0.17,
+            "intraday_pct": 0.58,
+            "volume": 28887540,
+            "vol_ratio": 0.86,
+            "direction": "DOWN"
+          },
+          {
+            "day_num": 5,
+            "date": "2026-12-18",
+            "open": 875.0,
+            "high": 882.85,
+            "low": 866.95,
+            "close": 876.45,
+            "change_pct": -0.12,
+            "intraday_pct": 0.17,
+            "volume": 23724360,
+            "vol_ratio": 0.7,
+            "direction": "DOWN"
+          }
+        ],
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-18",
+        "five_day_return_pct": 1.01,
+        "green_days": 2,
+        "red_days": 3,
+        "higher_highs": 2,
+        "higher_lows": 2,
+        "volume_bias": "DISTRIBUTION",
+        "support_5d": 858.0,
+        "resistance_5d": 886.3
+      },
+      "factors": [
+        {
+          "name": "5-Day Return",
+          "value": "+1.01%",
+          "score": 10,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "5-Day Structure",
+          "value": "2/5 up \u00b7 HH 2/4 \u00b7 HL 2/4",
+          "score": -8,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "Volume Flow (5D)",
+          "value": "DISTRIBUTION (last 0.70x avg)",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "SMA 20 / 50 Trend",
+          "value": "\u20b9863.20 / \u20b9787.60",
+          "score": 20,
+          "signal": "BULLISH"
+        },
+        {
+          "name": "MACD Momentum",
+          "value": "+23.59 vs +26.89",
+          "score": -15,
+          "signal": "BEARISH"
+        },
+        {
+          "name": "RSI(14)",
+          "value": "66.3",
+          "score": 0,
+          "signal": "NEUTRAL"
+        }
+      ],
+      "objections": [
+        "Elevated 20d realized volatility (24.7%) increases whipsaw risk.",
+        "5-day volume was heavier on red days (distribution pattern).",
+        "Divergence: price remains above SMA50 while MACD momentum has turned bearish."
+      ],
+      "team_reports": [
+        {
+          "role": "Market Discovery Scout",
+          "badge": "SCOUT",
+          "summary": "Selected HDFCBANK.NS (HDFC Bank Ltd.) from live NSE universe with factor conviction score -8/100 (YAHOO_FINANCE_LIVE)."
+        },
+        {
+          "role": "5-Day Tape Watcher",
+          "badge": "WATCHER",
+          "summary": "Watched 5 real trading days (2026-12-14 \u2192 2026-12-18): +1.01% net move, 2 green / 3 red, range \u20b9858.00\u2013\u20b9886.30."
+        },
+        {
+          "role": "Key-Factor Analyst",
+          "badge": "ANALYST",
+          "summary": "6-factor check complete: DISTRIBUTION volume flow, RSI 66.3, MACD BEARISH, vol 24.7%, No live P/E in quote feed."
+        },
+        {
+          "role": "Devil's Advocate Challenger",
+          "badge": "CHALLENGER",
+          "summary": "Elevated 20d realized volatility (24.7%) increases whipsaw risk."
+        },
+        {
+          "role": "Chief Research Strategist",
+          "badge": "STRATEGIST",
+          "summary": "Verdict: SIDEWAYS / MIXED \u2192 Recommend HOLD (score -8/100, confidence 54%). Watch support \u20b9858.00 and resistance \u20b9886.30."
+        }
+      ],
+      "indicators": {
+        "sma_20": 863.2,
+        "sma_50": 787.6,
+        "rsi_14": 66.31,
+        "macd_signal": "bearish",
+        "annualized_volatility": 0.2471,
+        "roc_20d": 0.0665,
+        "pe_ratio": null
+      },
+      "disclaimer": "Educational research verdict based on real historical data \u2014 not guaranteed prediction or financial advice. Always verify at the Human Fiduciary Gate."
+    }
+  ],
+  "errors": []
+}
