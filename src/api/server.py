@@ -33,6 +33,7 @@ from src.orchestrator.scheduler import (
     start_background_scheduler,
 )
 from src.schemas.models import AuditPacket, ExecutionRelease
+from src.teams.daily_email_report import generate_daily_report
 from src.teams.five_day_scout import (
     load_saved_scout,
     scan_universe_and_watch,
@@ -421,6 +422,12 @@ class AegisHandler(BaseHTTPRequestHandler):
             if path == "/api/scheduler/run":
                 result = run_post_market_refresh(trigger="MANUAL_UI")
                 return self._send_json(result)
+
+            if path == "/api/email/report":
+                recipient = str(body.get("recipient", "marketaigodson@gmail.com")).strip() or "marketaigodson@gmail.com"
+                res = generate_daily_report(recipient=recipient)
+                md_body = Path(res["md_path"]).read_text(encoding="utf-8") if Path(res["md_path"]).exists() else ""
+                return self._send_json({"report": res, "markdown": md_body})
 
             if path == "/api/chat/send":
                 res = send_war_room_message(

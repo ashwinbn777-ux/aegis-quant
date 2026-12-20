@@ -9,6 +9,9 @@ const state = {
   scout: null,
   warRoom: null,
   phoneStatus: null,
+  emailReport: null,
+  emailRecipient: "marketaigodson@gmail.com",
+  emailLoading: false,
   voiceStudio: null,
   vsTab: "agent",
   vsInCall: false,
@@ -1670,6 +1673,53 @@ function renderVoiceStudio() {
   `;
 }
 
+function renderEmailReports() {
+  const rep = state.emailReport?.report;
+  const md = state.emailReport?.markdown || "";
+  const gmailUrl = rep
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(state.emailRecipient)}&su=${encodeURIComponent("Aegis Quant Next-Day Top 5 Report (" + rep.generated_at_ist + ")")}&body=${encodeURIComponent(md.slice(0, 1800))}`
+    : "#";
+
+  return `
+    <div class="page-header">
+      <div>
+        <div class="page-title">Daily Top 5 Email Reports</div>
+        <div class="page-subtitle">Mon–Fri 8:00 AM &amp; 8:00 PM IST schedule (skips Saturday &amp; Sunday) · Top 5 BUY/SELL + post-close Indian market news.</div>
+      </div>
+      <span class="badge emerald">AUTOMATION ACTIVE (MON–FRI)</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Send or Preview Report Now</div>
+          <div class="card-sub">Generates live NSE quotes, 5Y Harness² picks, and major post-close news headlines.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="email-recipient" class="input mono" style="flex:1;min-width:220px;" value="${escapeHtml(state.emailRecipient)}" placeholder="Recipient email..." />
+        <button class="btn btn-primary" id="btn-gen-email" ${state.emailLoading ? "disabled" : ""}>${state.emailLoading ? "Generating..." : "📧 Generate & Send Report"}</button>
+        ${rep ? `<a class="btn btn-emerald" href="${gmailUrl}" target="_blank" rel="noopener noreferrer">✉️ Open in Gmail</a>` : ""}
+      </div>
+      ${rep ? `
+        <div class="callout emerald" style="margin-top:12px;">
+          <span><strong>Generated:</strong> ${escapeHtml(rep.generated_at_ist)} · ${rep.buy_count} BUY + ${rep.sell_count} SELL + ${rep.macro_news_count} news items · Status: <span class="mono">${escapeHtml(rep.email_status)}</span></span>
+        </div>
+      ` : ""}
+    </div>
+
+    ${md ? `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Report Preview</div>
+          <span class="badge cobalt mono">${escapeHtml(rep?.signal_date || "")}</span>
+        </div>
+        <div class="json-box" style="white-space:pre-wrap;font-family:var(--font-ui);font-size:13px;line-height:1.55;max-height:460px;">${escapeHtml(md)}</div>
+      </div>
+    ` : ""}
+  `;
+}
+
 function render() {
   updateChrome();
   const root = document.getElementById("view-root");
@@ -1678,7 +1728,7 @@ function render() {
     root.innerHTML = `<div class="card">Loading configuration...</div>`;
     return;
   }
-  if (!run && !["backtest", "scout", "scout_bt", "universe", "nextday", "warroom", "voicestudio"].includes(state.view)) {
+  if (!run && !["backtest", "scout", "scout_bt", "universe", "nextday", "warroom", "voicestudio", "email"].includes(state.view)) {
     root.innerHTML = `<div class="card">No runs yet. Click <strong>Run Real-Data Workflow</strong> above.</div>`;
     return;
   }
@@ -1686,6 +1736,7 @@ function render() {
   if (state.view === "command") root.innerHTML = renderCommandCenter(run);
   else if (state.view === "warroom") root.innerHTML = renderWarRoom();
   else if (state.view === "voicestudio") root.innerHTML = renderVoiceStudio();
+  else if (state.view === "email") root.innerHTML = renderEmailReports();
   else if (state.view === "scout") root.innerHTML = renderScoutTeam();
   else if (state.view === "nextday") root.innerHTML = renderNextDayTeam();
   else if (state.view === "universe") root.innerHTML = renderUniverseDirectory();
@@ -1727,6 +1778,26 @@ function bindViewEvents() {
   document.querySelectorAll("[data-select-scout]").forEach((el) => {
     el.addEventListener("click", () => { state.selectedScoutTicker = el.dataset.selectScout; render(); });
   });
+
+  const emailInp = document.getElementById("email-recipient");
+  if (emailInp) emailInp.addEventListener("input", () => { state.emailRecipient = emailInp.value; });
+  const genEmailBtn = document.getElementById("btn-gen-email");
+  if (genEmailBtn) {
+    genEmailBtn.addEventListener("click", async () => {
+      try {
+        state.emailLoading = true;
+        render();
+        const data = await apiPost("/api/email/report", { recipient: state.emailRecipient });
+        state.emailReport = data;
+        showToast("Daily Top 5 report generated!");
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        state.emailLoading = false;
+        render();
+      }
+    });
+  }
 
   const vsBox = document.getElementById("vs-transcript");
   if (vsBox) vsBox.scrollTop = vsBox.scrollHeight;

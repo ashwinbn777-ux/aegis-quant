@@ -26,7 +26,7 @@ from src.teams.next_day_team import (
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-REPORTS_DIR = ROOT_DIR / "reports"
+REPORTS_DIR = Path("/tmp/aegis_reports") if os.environ.get("VERCEL") else ROOT_DIR / "reports"
 IST = timezone(timedelta(hours=5, minutes=30))
 DEFAULT_RECIPIENT = "marketaigodson@gmail.com"
 
