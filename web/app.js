@@ -1615,7 +1615,7 @@ function renderVoiceStudio() {
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;">
           ${state.vsInCall ? `
             <button class="btn btn-sm" id="btn-vs-interrupt">✋ Interrupt</button>
-            <button class="btn btn-sm btn-danger-ghost" id="btn-vs-end">■ End &amp; Save Call</button>
+            <button class="btn btn-sm btn-danger-ghost" id="btn-vs-end">■ End Call</button>
           ` : `
             <button class="btn btn-emerald" id="btn-vs-start">📞 Start Voice Call</button>
           `}
@@ -1663,34 +1663,6 @@ function renderVoiceStudio() {
         ${tabs.map(([id, label]) => `<button class="tab-btn ${state.vsTab === id ? "active" : ""}" data-vs-tab="${id}">${label}</button>`).join("")}
       </div>
       <div>${tabContent}</div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">Post-Call Transcripts, Summaries &amp; Extractions (${logs.length})</div>
-        <span class="badge violet">Auto-Extracted</span>
-      </div>
-      ${logs.length === 0 ? `<div class="card-sub">End a voice call above to automatically generate a transcript, intent, sentiment, tickers &amp; summary log.</div>` : `
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Call ID</th><th>Ended (IST)</th><th>Dur.</th><th>Avg Think</th><th>Intent</th><th>Sentiment</th><th>Tickers</th><th>Summary</th></tr></thead>
-            <tbody>
-              ${logs.slice(0, 12).map((l) => `
-                <tr>
-                  <td class="mono"><strong>${escapeHtml(l.call_id)}</strong></td>
-                  <td class="mono secondary">${escapeHtml(l.ended_at_ist)}</td>
-                  <td class="mono">${l.duration_sec}s</td>
-                  <td class="mono">${l.avg_think_ms}ms</td>
-                  <td><span class="badge cobalt">${escapeHtml(l.extracted?.intent || "GENERAL")}</span></td>
-                  <td><span class="badge ${l.extracted?.sentiment === "POSITIVE" ? "emerald" : l.extracted?.sentiment === "NEGATIVE" ? "crimson" : "slate"}">${escapeHtml(l.extracted?.sentiment || "NEUTRAL")}</span></td>
-                  <td class="mono">${escapeHtml((l.extracted?.tickers_mentioned || []).join(", ") || "—")}</td>
-                  <td class="secondary" style="font-size:11.5px;">${escapeHtml(l.extracted?.summary || "")}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `}
     </div>
   `;
 }
@@ -2291,22 +2263,7 @@ async function endVoiceCall() {
   state.vsStage = "IDLE";
   try { if (state.vsRec) state.vsRec.stop(); } catch {}
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  const dur = Math.max(1, Math.round((Date.now() - state.vsCallStartMs) / 1000));
-  const avg = state.vsLatencies.length
-    ? Math.round(state.vsLatencies.reduce((a, b) => a + b, 0) / state.vsLatencies.length)
-    : 0;
-  try {
-    const res = await apiPost("/api/voice-studio/call-log", {
-      turns: state.vsTurns,
-      duration_sec: dur,
-      avg_think_ms: avg,
-      channel: "webcall_free",
-    });
-    state.voiceStudio.call_logs.unshift(res.log);
-    showToast(`Call saved (${res.log.call_id}) — Intent: ${res.log.extracted.intent}`);
-  } catch (err) {
-    showToast(err.message, true);
-  }
+  showToast("Voice call ended (not recorded).");
   render();
 }
 

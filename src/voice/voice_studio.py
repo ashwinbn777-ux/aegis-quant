@@ -263,40 +263,12 @@ def save_completed_call_log(
     avg_think_ms: int,
     channel: str = "webcall_free",
 ) -> dict[str, Any]:
-    """Saves post-call transcript, summary, extracted metadata, and fires optional webhook."""
-    cfg = load_voice_agent_config()
-    ext = _extract_call_metadata(turns)
-    log_entry = {
-        "call_id": f"CALL_{uuid.uuid4().hex[:8].upper()}",
-        "ended_at_ist": datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST"),
-        "agent_name": cfg["agent"]["name"],
-        "channel": channel,
+    """Call recording & transcript logging disabled for client privacy."""
+    return {
+        "recorded": False,
         "duration_sec": int(duration_sec),
         "avg_think_ms": int(avg_think_ms),
-        "turn_count": len(turns),
-        "extracted": ext,
-        "transcript": turns,
-        "webhook_status": "NOT_CONFIGURED",
     }
-
-    webhook_url = (cfg.get("extractions", {}).get("webhook_url") or "").strip()
-    if webhook_url.startswith("https://") or webhook_url.startswith("http://127.0.0.1"):
-        try:
-            req = urllib.request.Request(
-                webhook_url,
-                data=json.dumps(log_entry).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=5) as resp:
-                log_entry["webhook_status"] = f"POSTED ({resp.status})"
-        except Exception as exc:
-            log_entry["webhook_status"] = f"ERROR: {exc}"
-
-    logs = load_call_logs()
-    logs.insert(0, log_entry)
-    _save_call_logs(logs)
-    return log_entry
 
 
 def get_voice_studio_state() -> dict[str, Any]:
