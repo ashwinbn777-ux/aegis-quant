@@ -9,6 +9,14 @@ const state = {
   scout: null,
   warRoom: null,
   phoneStatus: null,
+  voiceStudio: null,
+  vsTab: "agent",
+  vsInCall: false,
+  vsStage: "IDLE", // IDLE | LISTEN | THINK | SPEAK
+  vsTurns: [],
+  vsLatencies: [],
+  vsCallStartMs: 0,
+  vsRec: null,
   selectedTeam: "all",
   chatSending: false,
   nextDay: null,
@@ -1538,6 +1546,233 @@ function renderWarRoom() {
   `;
 }
 
+function renderVoiceStudio() {
+  const vs = state.voiceStudio;
+  if (!vs) return `<div class="card">Loading Voice AI Studio...</div>`;
+  const cfg = vs.config;
+  const logs = vs.call_logs || [];
+  const tabs = [
+    ["agent", "1. Agent"],
+    ["intelligence", "2. Intelligence"],
+    ["languages", "3. Languages"],
+    ["engine", "4. Engine"],
+    ["calling", "5. Calling"],
+    ["tools", "6. Tools"],
+    ["extractions", "7. Extractions"],
+  ];
+
+  const avgThink = state.vsLatencies.length
+    ? Math.round(state.vsLatencies.reduce((a, b) => a + b, 0) / state.vsLatencies.length)
+    : 0;
+  const stageBadge = (name, label) => {
+    const active = state.vsStage === name;
+    return `<span class="badge ${active ? "emerald" : "slate"}" style="${active ? "transform:scale(1.04);" : ""}">${active ? "● " : ""}${label}</span>`;
+  };
+
+  let tabContent = "";
+  if (state.vsTab === "agent") {
+    tabContent = `
+      <div class="grid-2">
+        <div>
+          <label class="card-sub">Agent Name</label>
+          <input id="vs-agent-name" class="input" value="${escapeHtml(cfg.agent.name)}" style="margin:4px 0 10px;" />
+          <label class="card-sub">Default AI Team</label>
+          <select id="vs-agent-team" class="ticker-select" style="width:100%;margin-top:4px;">
+            ${["all", "scout", "nextday", "research", "risk", "advisor"].map((t) => `<option value="${t}" ${cfg.agent.default_team === t ? "selected" : ""}>@${t}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="card-sub">Call Greeting (Spoken on Answer)</label>
+          <textarea id="vs-agent-greeting" class="textarea" style="margin-top:4px;min-height:84px;">${escapeHtml(cfg.agent.greeting)}</textarea>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label class="card-sub">System Prompt (Persona &amp; Guardrails)</label>
+        <textarea id="vs-agent-prompt" class="textarea" style="margin-top:4px;min-height:76px;">${escapeHtml(cfg.agent.system_prompt)}</textarea>
+      </div>`;
+  } else if (state.vsTab === "intelligence") {
+    const kbs = cfg.intelligence.knowledge_bases || [];
+    tabContent = `
+      <div class="grid-3">
+        <div>
+          <label class="card-sub">LLM Provider</label>
+          <input class="input mono" value="${escapeHtml(cfg.intelligence.provider)} (${escapeHtml(vs.llm_status?.mode || "FALLBACK")})" disabled style="margin-top:4px;" />
+        </div>
+        <div>
+          <label class="card-sub">Model</label>
+          <select id="vs-intel-model" class="ticker-select" style="width:100%;margin-top:4px;">
+            ${["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"].map((m) => `<option value="${m}" ${cfg.intelligence.model === m ? "selected" : ""}>${m}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="card-sub">Temperature</label>
+          <input id="vs-intel-temp" class="input mono" type="number" step="0.05" min="0" max="1" value="${cfg.intelligence.temperature}" style="margin-top:4px;" />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="card-sub" style="margin-bottom:6px;">Connected Knowledge Bases (Live Grounding)</div>
+        <div class="chip-list">
+          ${["nifty500_directory", "harness2_5y_model", "live_google_news", "personal_finance_faq"].map((k) => `<span class="badge ${kbs.includes(k) ? "emerald" : "slate"}">✓ ${escapeHtml(k)}</span>`).join("")}
+        </div>
+      </div>`;
+  } else if (state.vsTab === "languages") {
+    tabContent = `
+      <div class="grid-3">
+        <div>
+          <label class="card-sub">Speech Language / Accent (STT &amp; TTS)</label>
+          <select id="vs-lang-code" class="ticker-select" style="width:100%;margin-top:4px;">
+            ${[["kn-IN", "ಕನ್ನಡ — Kannada (India)"], ["en-IN", "English (India)"], ["hi-IN", "हिन्दी — Hindi (India)"], ["en-US", "English (US)"], ["en-GB", "English (UK)"]].map(([c, l]) => `<option value="${c}" ${cfg.languages.language === c ? "selected" : ""}>${l} (${c})</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="card-sub">Voice Speed (Rate)</label>
+          <input id="vs-lang-rate" class="input mono" type="number" step="0.05" min="0.7" max="1.6" value="${cfg.languages.rate}" style="margin-top:4px;" />
+        </div>
+        <div>
+          <label class="card-sub">Voice Pitch</label>
+          <input id="vs-lang-pitch" class="input mono" type="number" step="0.05" min="0.6" max="1.5" value="${cfg.languages.pitch}" style="margin-top:4px;" />
+        </div>
+      </div>`;
+  } else if (state.vsTab === "engine") {
+    tabContent = `
+      <div class="grid-2">
+        <label class="checkbox-row"><input type="checkbox" id="vs-eng-autolisten" ${cfg.engine.auto_listen ? "checked" : ""} /> <span><strong>Auto-Listen Loop</strong> — automatically re-open mic after agent finishes speaking</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="vs-eng-bargein" ${cfg.engine.barge_in_interrupt ? "checked" : ""} /> <span><strong>Barge-in / Interruption</strong> — cancel agent speech immediately when you interrupt</span></label>
+        <div>
+          <label class="card-sub">Silence Timeout (ms)</label>
+          <input id="vs-eng-silence" class="input mono" type="number" min="400" max="4000" step="100" value="${cfg.engine.silence_timeout_ms}" style="margin-top:4px;" />
+        </div>
+        <div>
+          <label class="card-sub">Target Pipeline Latency (ms)</label>
+          <input id="vs-eng-target" class="input mono" type="number" min="200" max="2000" step="50" value="${cfg.engine.target_latency_ms}" style="margin-top:4px;" />
+        </div>
+      </div>`;
+  } else if (state.vsTab === "calling") {
+    tabContent = `
+      <div class="grid-2">
+        <div class="queue-item" style="margin:0;cursor:default;border-left:3px solid var(--emerald);">
+          <strong>Browser WebCall (Personal · FREE ₹0)</strong>
+          <div class="card-sub" style="margin-top:4px;">Real-time Listen → Think → Speak right in Chrome/Edge on desktop or phone. Zero per-minute cost!</div>
+        </div>
+        <div class="queue-item" style="margin:0;cursor:default;border-left:3px solid ${vs.phone_status?.ready ? "var(--emerald)" : "var(--amber)"};">
+          <strong>PSTN Carrier Bridge (${escapeHtml(vs.phone_status?.provider?.toUpperCase() || "SINCH")})</strong>
+          <div class="card-sub mono" style="margin-top:4px;">Target: ${escapeHtml(vs.phone_status?.to_number_masked || "Not set")} · Webhook: /api/voice/incoming</div>
+          <div class="card-sub" style="margin-top:3px;">${escapeHtml(vs.phone_status?.note || "")}</div>
+        </div>
+      </div>`;
+  } else if (state.vsTab === "tools") {
+    const toolMeta = [
+      ["scout_5d", "5-Day AI Scout Tool", "Fetches live 5-day candlestick tape & factor score"],
+      ["next_day_top5", "Next-Day Top 5 (H²)", "Reads 551k-row Harness² picks & learned weights"],
+      ["live_news", "Live Google News RSS", "Pulls breaking Indian stock headlines mid-call"],
+      ["risk_calculator", "1% Risk & Sizing Tool", "Calculates safe share quantity & stop-loss"],
+      ["sip_calculator", "SIP Compounding Tool", "Computes exact SIP future value on spoken numbers"],
+    ];
+    tabContent = `<div class="grid-2">${toolMeta.map(([k, title, desc]) => `
+      <label class="queue-item checkbox-row" style="margin:0;">
+        <input type="checkbox" data-vs-tool="${k}" ${cfg.tools[k] ? "checked" : ""} />
+        <div><strong>${title}</strong><div class="card-sub">${desc}</div></div>
+      </label>`).join("")}</div>`;
+  } else {
+    tabContent = `
+      <div class="grid-3" style="margin-bottom:10px;">
+        <label class="checkbox-row"><input type="checkbox" id="vs-ext-intent" ${cfg.extractions.extract_intent ? "checked" : ""} /> <span>Extract Intent</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="vs-ext-sent" ${cfg.extractions.extract_sentiment ? "checked" : ""} /> <span>Extract Sentiment</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="vs-ext-tick" ${cfg.extractions.extract_tickers ? "checked" : ""} /> <span>Extract NSE Tickers</span></label>
+      </div>
+      <label class="card-sub">Optional Post-Call Webhook URL (POST JSON after call ends)</label>
+      <input id="vs-ext-webhook" class="input mono" placeholder="https://your-webhook-endpoint..." value="${escapeHtml(cfg.extractions.webhook_url || "")}" style="margin-top:4px;" />`;
+  }
+
+  return `
+    <div class="page-header">
+      <div>
+        <div class="page-title">Personal Voice AI Studio (Bolna-Style)</div>
+        <div class="page-subtitle">Your private, ₹0 real-time <strong>Listen (STT) → Think → Speak (TTS)</strong> voice agent across all 7 configuration tabs.</div>
+      </div>
+      <span class="badge emerald">100% PERSONAL · FREE WEBCALL</span>
+    </div>
+
+    <div class="card" style="border-left:4px solid ${state.vsInCall ? "var(--emerald)" : "var(--cobalt)"};">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Live Voice Call Console — ${escapeHtml(cfg.agent.name)}</div>
+          <div style="display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;">
+            ${stageBadge("LISTEN", "1. Listen (STT)")}
+            <span class="muted">→</span>
+            ${stageBadge("THINK", "2. Think (AI)")}
+            <span class="muted">→</span>
+            ${stageBadge("SPEAK", "3. Speak (TTS)")}
+            <span class="chip mono" style="padding:2px 8px;font-size:11px;">Avg Think: <strong>${avgThink} ms</strong></span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          ${state.vsInCall ? `
+            <button class="btn btn-sm" id="btn-vs-interrupt">✋ Interrupt</button>
+            <button class="btn btn-sm btn-danger-ghost" id="btn-vs-end">■ End &amp; Save Call</button>
+          ` : `
+            <button class="btn btn-emerald" id="btn-vs-start">📞 Start Free Voice Call</button>
+          `}
+        </div>
+      </div>
+
+      <div id="vs-transcript" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;min-height:110px;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+        ${state.vsTurns.length === 0 ? `<div class="muted">Click <strong>Start Free Voice Call</strong> to begin talking by microphone — or type a quick test turn below!</div>` : state.vsTurns.map((t) => `
+          <div style="font-size:12.5px;">
+            <strong class="${t.speaker === "user" ? "text-cobalt" : "text-emerald"}" style="color:${t.speaker === "user" ? "var(--cobalt)" : "var(--emerald)"};">${t.speaker === "user" ? "You" : escapeHtml(cfg.agent.name)}</strong>
+            <span class="card-sub mono"> (${escapeHtml(t.time || "")}${t.think_ms ? ` · ${t.think_ms}ms` : ""})</span>:
+            ${escapeHtml(t.text)}
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <input id="vs-test-input" class="input" placeholder="Say something (or type to test a call turn, e.g. 'check SBIN' or 'tomorrow top 5')..." />
+        <button class="btn btn-primary btn-sm" id="btn-vs-send-turn">Send Turn</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="margin-bottom:6px;">
+        <div class="card-title">Agent Configuration (7 Tabs)</div>
+        <button class="btn btn-primary btn-sm" id="btn-vs-save">Save Config</button>
+      </div>
+      <div class="tabs" style="overflow-x:auto;">
+        ${tabs.map(([id, label]) => `<button class="tab-btn ${state.vsTab === id ? "active" : ""}" data-vs-tab="${id}">${label}</button>`).join("")}
+      </div>
+      <div>${tabContent}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Post-Call Transcripts, Summaries &amp; Extractions (${logs.length})</div>
+        <span class="badge violet">Auto-Extracted</span>
+      </div>
+      ${logs.length === 0 ? `<div class="card-sub">End a voice call above to automatically generate a transcript, intent, sentiment, tickers &amp; summary log.</div>` : `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Call ID</th><th>Ended (IST)</th><th>Dur.</th><th>Avg Think</th><th>Intent</th><th>Sentiment</th><th>Tickers</th><th>Summary</th></tr></thead>
+            <tbody>
+              ${logs.slice(0, 12).map((l) => `
+                <tr>
+                  <td class="mono"><strong>${escapeHtml(l.call_id)}</strong></td>
+                  <td class="mono secondary">${escapeHtml(l.ended_at_ist)}</td>
+                  <td class="mono">${l.duration_sec}s</td>
+                  <td class="mono">${l.avg_think_ms}ms</td>
+                  <td><span class="badge cobalt">${escapeHtml(l.extracted?.intent || "GENERAL")}</span></td>
+                  <td><span class="badge ${l.extracted?.sentiment === "POSITIVE" ? "emerald" : l.extracted?.sentiment === "NEGATIVE" ? "crimson" : "slate"}">${escapeHtml(l.extracted?.sentiment || "NEUTRAL")}</span></td>
+                  <td class="mono">${escapeHtml((l.extracted?.tickers_mentioned || []).join(", ") || "—")}</td>
+                  <td class="secondary" style="font-size:11.5px;">${escapeHtml(l.extracted?.summary || "")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `}
+    </div>
+  `;
+}
+
 function render() {
   updateChrome();
   const root = document.getElementById("view-root");
@@ -1546,13 +1781,14 @@ function render() {
     root.innerHTML = `<div class="card">Loading configuration...</div>`;
     return;
   }
-  if (!run && !["backtest", "scout", "scout_bt", "universe", "nextday", "warroom"].includes(state.view)) {
+  if (!run && !["backtest", "scout", "scout_bt", "universe", "nextday", "warroom", "voicestudio"].includes(state.view)) {
     root.innerHTML = `<div class="card">No runs yet. Click <strong>Run Real-Data Workflow</strong> above.</div>`;
     return;
   }
 
   if (state.view === "command") root.innerHTML = renderCommandCenter(run);
   else if (state.view === "warroom") root.innerHTML = renderWarRoom();
+  else if (state.view === "voicestudio") root.innerHTML = renderVoiceStudio();
   else if (state.view === "scout") root.innerHTML = renderScoutTeam();
   else if (state.view === "nextday") root.innerHTML = renderNextDayTeam();
   else if (state.view === "universe") root.innerHTML = renderUniverseDirectory();
@@ -1595,6 +1831,97 @@ function bindViewEvents() {
     el.addEventListener("click", () => { state.selectedScoutTicker = el.dataset.selectScout; render(); });
   });
 
+  const vsBox = document.getElementById("vs-transcript");
+  if (vsBox) vsBox.scrollTop = vsBox.scrollHeight;
+
+  document.querySelectorAll("[data-vs-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => { state.vsTab = btn.dataset.vsTab; render(); });
+  });
+
+  const vsSave = document.getElementById("btn-vs-save");
+  if (vsSave) {
+    vsSave.addEventListener("click", async () => {
+      const cfg = state.voiceStudio.config;
+      const patch = {};
+      if (state.vsTab === "agent") {
+        patch.agent = {
+          ...cfg.agent,
+          name: document.getElementById("vs-agent-name").value,
+          default_team: document.getElementById("vs-agent-team").value,
+          greeting: document.getElementById("vs-agent-greeting").value,
+          system_prompt: document.getElementById("vs-agent-prompt").value,
+        };
+      } else if (state.vsTab === "intelligence") {
+        patch.intelligence = {
+          ...cfg.intelligence,
+          model: document.getElementById("vs-intel-model").value,
+          temperature: Number(document.getElementById("vs-intel-temp").value),
+        };
+      } else if (state.vsTab === "languages") {
+        patch.languages = {
+          ...cfg.languages,
+          language: document.getElementById("vs-lang-code").value,
+          rate: Number(document.getElementById("vs-lang-rate").value),
+          pitch: Number(document.getElementById("vs-lang-pitch").value),
+        };
+      } else if (state.vsTab === "engine") {
+        patch.engine = {
+          ...cfg.engine,
+          auto_listen: document.getElementById("vs-eng-autolisten").checked,
+          barge_in_interrupt: document.getElementById("vs-eng-bargein").checked,
+          silence_timeout_ms: Number(document.getElementById("vs-eng-silence").value),
+          target_latency_ms: Number(document.getElementById("vs-eng-target").value),
+        };
+      } else if (state.vsTab === "tools") {
+        const nextTools = { ...cfg.tools };
+        document.querySelectorAll("[data-vs-tool]").forEach((cb) => { nextTools[cb.dataset.vsTool] = cb.checked; });
+        patch.tools = nextTools;
+      } else if (state.vsTab === "extractions") {
+        patch.extractions = {
+          ...cfg.extractions,
+          extract_intent: document.getElementById("vs-ext-intent").checked,
+          extract_sentiment: document.getElementById("vs-ext-sent").checked,
+          extract_tickers: document.getElementById("vs-ext-tick").checked,
+          webhook_url: document.getElementById("vs-ext-webhook").value,
+        };
+      }
+      try {
+        const res = await apiPost("/api/voice-studio/config", { config: patch });
+        state.voiceStudio.config = res.config;
+        showToast("Voice agent configuration saved!");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+  }
+
+  const vsStart = document.getElementById("btn-vs-start");
+  if (vsStart) vsStart.addEventListener("click", startVoiceCall);
+
+  const vsEnd = document.getElementById("btn-vs-end");
+  if (vsEnd) vsEnd.addEventListener("click", endVoiceCall);
+
+  const vsInterrupt = document.getElementById("btn-vs-interrupt");
+  if (vsInterrupt) {
+    vsInterrupt.addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (state.vsInCall) {
+        state.vsStage = "LISTEN";
+        listenVoiceTurn();
+        render();
+      }
+    });
+  }
+
+  const vsSend = document.getElementById("btn-vs-send-turn");
+  const vsInp = document.getElementById("vs-test-input");
+  if (vsSend && vsInp) {
+    vsSend.addEventListener("click", () => runVoiceTurn(vsInp.value));
+    vsInp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); runVoiceTurn(vsInp.value); }
+    });
+  }
+
   const msgBox = document.getElementById("warroom-messages");
   if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
 
@@ -1617,7 +1944,12 @@ function bindViewEvents() {
       window.speechSynthesis.cancel();
       const plain = btn.dataset.speakText.replace(/[*_`]/g, "");
       const utter = new SpeechSynthesisUtterance(plain);
-      utter.rate = 1.02;
+      const lang = state.voiceStudio?.config?.languages?.language || "kn-IN";
+      utter.lang = lang;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.split("-")[0].toLowerCase()));
+      if (match) utter.voice = match;
+      utter.rate = 1.0;
       window.speechSynthesis.speak(utter);
     });
   });
@@ -1628,7 +1960,7 @@ function bindViewEvents() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return showToast("Voice mic requires Chrome/Edge speech support.", true);
       const rec = new SR();
-      rec.lang = "en-IN";
+      rec.lang = state.voiceStudio?.config?.languages?.language || "kn-IN";
       micBtn.textContent = "🔴 Listening...";
       rec.onresult = (e) => {
         const transcript = e.results[0][0].transcript;
@@ -1930,6 +2262,128 @@ function bindViewEvents() {
   if (unsettleBtn) unsettleBtn.addEventListener("click", () => runReconcile(false));
 }
 
+function speakVoiceText(text, onDone) {
+  const cfg = state.voiceStudio?.config;
+  if (!("speechSynthesis" in window)) {
+    if (onDone) onDone();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const lang = cfg?.languages?.language || "kn-IN";
+  u.lang = lang;
+  const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+  const exact = voices.find((v) => v.lang && v.lang.toLowerCase() === lang.toLowerCase());
+  const prefix = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.split("-")[0].toLowerCase()));
+  if (exact || prefix) u.voice = exact || prefix;
+  u.rate = Number(cfg?.languages?.rate || 1.0);
+  u.pitch = Number(cfg?.languages?.pitch || 1.0);
+  u.onend = () => { if (onDone) onDone(); };
+  u.onerror = () => { if (onDone) onDone(); };
+  window.speechSynthesis.speak(u);
+}
+
+function listenVoiceTurn() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR || !state.vsInCall) return;
+  try {
+    if (state.vsRec) state.vsRec.stop();
+  } catch {}
+  const rec = new SR();
+  rec.lang = state.voiceStudio?.config?.languages?.language || "en-IN";
+  rec.interimResults = false;
+  state.vsRec = rec;
+  state.vsStage = "LISTEN";
+  render();
+  rec.onresult = (e) => {
+    const heard = e.results?.[0]?.[0]?.transcript || "";
+    if (heard.trim()) runVoiceTurn(heard);
+  };
+  rec.onerror = () => {
+    if (state.vsInCall) state.vsStage = "IDLE";
+    render();
+  };
+}
+
+async function startVoiceCall() {
+  state.vsInCall = true;
+  state.vsTurns = [];
+  state.vsLatencies = [];
+  state.vsCallStartMs = Date.now();
+  const greet = state.voiceStudio?.config?.agent?.greeting || "Hello! Ask me about Indian stocks.";
+  state.vsTurns.push({ speaker: "agent", text: greet, time: new Date().toLocaleTimeString("en-IN", { hour12: false }) });
+  state.vsStage = "SPEAK";
+  render();
+  speakVoiceText(greet, () => {
+    if (state.vsInCall && state.voiceStudio?.config?.engine?.auto_listen) {
+      listenVoiceTurn();
+    } else {
+      state.vsStage = "IDLE";
+      render();
+    }
+  });
+}
+
+async function runVoiceTurn(rawText) {
+  const text = String(rawText || "").trim();
+  if (!text) return;
+  if (!state.vsInCall) {
+    state.vsInCall = true;
+    state.vsCallStartMs = Date.now();
+  }
+  state.vsTurns.push({ speaker: "user", text, time: new Date().toLocaleTimeString("en-IN", { hour12: false }) });
+  state.vsStage = "THINK";
+  render();
+  try {
+    const res = await apiPost("/api/voice-studio/turn", { text });
+    state.vsLatencies.push(res.think_ms || 0);
+    state.vsTurns.push({
+      speaker: "agent",
+      text: res.spoken_text,
+      think_ms: res.think_ms,
+      time: new Date().toLocaleTimeString("en-IN", { hour12: false }),
+    });
+    state.vsStage = "SPEAK";
+    render();
+    speakVoiceText(res.spoken_text, () => {
+      if (state.vsInCall && state.voiceStudio?.config?.engine?.auto_listen) {
+        listenVoiceTurn();
+      } else {
+        state.vsStage = "IDLE";
+        render();
+      }
+    });
+  } catch (err) {
+    showToast(err.message, true);
+    state.vsStage = "IDLE";
+    render();
+  }
+}
+
+async function endVoiceCall() {
+  state.vsInCall = false;
+  state.vsStage = "IDLE";
+  try { if (state.vsRec) state.vsRec.stop(); } catch {}
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const dur = Math.max(1, Math.round((Date.now() - state.vsCallStartMs) / 1000));
+  const avg = state.vsLatencies.length
+    ? Math.round(state.vsLatencies.reduce((a, b) => a + b, 0) / state.vsLatencies.length)
+    : 0;
+  try {
+    const res = await apiPost("/api/voice-studio/call-log", {
+      turns: state.vsTurns,
+      duration_sec: dur,
+      avg_think_ms: avg,
+      channel: "webcall_free",
+    });
+    state.voiceStudio.call_logs.unshift(res.log);
+    showToast(`Call saved (${res.log.call_id}) — Intent: ${res.log.extracted.intent}`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+  render();
+}
+
 async function sendChat(rawText) {
   const text = String(rawText || "").trim();
   if (!text || state.chatSending) return;
@@ -2007,7 +2461,7 @@ async function boot() {
   });
 
   try {
-    const [cfg, runsData, scoutData, btData, univData, ndData, chatData, phoneData] = await Promise.all([
+    const [cfg, runsData, scoutData, btData, univData, ndData, chatData, phoneData, vsData] = await Promise.all([
       apiGet("/api/config"),
       apiGet("/api/runs"),
       apiGet("/api/scout"),
@@ -2016,6 +2470,7 @@ async function boot() {
       apiGet("/api/next-day"),
       apiGet("/api/chat"),
       apiGet("/api/voice/status"),
+      apiGet("/api/voice-studio"),
     ]);
     state.config = cfg;
     state.scheduler = cfg.scheduler || null;
@@ -2023,6 +2478,7 @@ async function boot() {
     state.scout = scoutData.scout || null;
     state.warRoom = chatData || null;
     state.phoneStatus = phoneData.phone || null;
+    state.voiceStudio = vsData || null;
     state.nextDay = ndData.next_day || null;
     state.selectedReplayDate = state.nextDay?.recent_days?.[0]?.signal_date || null;
     state.scoutBacktest = btData.scout_backtest || null;

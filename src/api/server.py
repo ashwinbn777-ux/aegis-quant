@@ -52,6 +52,12 @@ from src.voice.phone_bridge import (
     handle_inbound_speech_twiml,
     place_outbound_call,
 )
+from src.voice.voice_studio import (
+    get_voice_studio_state,
+    process_voice_turn,
+    save_completed_call_log,
+    save_voice_agent_config,
+)
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -294,6 +300,8 @@ class AegisHandler(BaseHTTPRequestHandler):
             return self._send_json(get_war_room_state())
         if path == "/api/voice/status":
             return self._send_json({"phone": get_phone_status()})
+        if path == "/api/voice-studio":
+            return self._send_json(get_voice_studio_state())
         if path == "/api/scout/news":
             qs = parse_qs(parsed.query)
             ticker = (qs.get("ticker") or ["LT.NS"])[0].upper()
@@ -427,6 +435,26 @@ class AegisHandler(BaseHTTPRequestHandler):
             if path == "/api/voice/call":
                 res = place_outbound_call(custom_message=str(body.get("message", "")))
                 return self._send_json(res)
+
+            if path == "/api/voice-studio/config":
+                updated = save_voice_agent_config(body.get("config") or body)
+                return self._send_json({"config": updated})
+
+            if path == "/api/voice-studio/turn":
+                res = process_voice_turn(
+                    user_text=str(body.get("text", "")),
+                    team=body.get("team") or None,
+                )
+                return self._send_json(res)
+
+            if path == "/api/voice-studio/call-log":
+                entry = save_completed_call_log(
+                    turns=list(body.get("turns") or []),
+                    duration_sec=int(body.get("duration_sec", 0)),
+                    avg_think_ms=int(body.get("avg_think_ms", 0)),
+                    channel=str(body.get("channel", "webcall_free")),
+                )
+                return self._send_json({"log": entry})
 
             if path == "/api/gate/decision":
                 updated = update_gate_decision(

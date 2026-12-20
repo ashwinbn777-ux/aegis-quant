@@ -157,5 +157,115 @@
     "ticker_context": "SBIN.NS",
     "timestamp_ist": "11:49 IST",
     "text": "**Risk Gate for SBIN.NS** (\u20b910,00,000 paper mandate): Entry **\u20b91,112.00**, Stop **\u20b91,165.60** (`\u20b953.60` risk/sh). Under the **1% risk rule (\u20b910,000 max loss)** & **15% IPS order cap (\u20b91,50,000)**, safe max size = **134 shares** (**\u20b9149,008** notional). Annualized vol: **28.2%**. Remember ~0.10% round-trip STT/fees."
+  },
+  {
+    "id": "u_72201b",
+    "sender": "user",
+    "speaker": "You",
+    "timestamp_ist": "12:26 IST",
+    "text": "tomorrow top 5 picks"
+  },
+  {
+    "id": "t_c7f107",
+    "sender": "team",
+    "team_id": "scout",
+    "speaker": "5-Day AI Scout Team",
+    "badge": "SCOUT 5D",
+    "color": "violet",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "Our latest NSE scan's #1 setup is **TRENT.NS (Trent Ltd.)** at **\u20b93,195.90** (5D: **-0.90%**, score **-41/100**, verdict **SELL**). Mention any NIFTY 500 stock name (like *RELIANCE*, *TRENT*, *HAL*, or *INFY*) and I'll run a live 5-day tape check!"
+  },
+  {
+    "id": "t_b5cb7c",
+    "sender": "team",
+    "team_id": "nextday",
+    "speaker": "Next-Day Top 5 Team (H\u00b2)",
+    "badge": "NEXT-DAY H\u00b2",
+    "color": "emerald",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "Trained on **551,643 real rows** across **500 NIFTY 500 stocks** (`48.6%` unseen 2025\u201326 win rate, `12/38` Harness\u00b2 edits composed). **Top 5 BUY:** **NTPC** (+4.9 pts), **SBIN** (+17.8 pts), **NESTLEIND** (+17.9 pts), **BAJFINANCE** (+18.4 pts), **ITC** (+3.4 pts). **Top 5 SELL/Avoid:** **AXISBANK** (-25.2 pts), **TITAN** (-57.4 pts), **BHARTIARTL** (-25.5 pts), **ADANIPORTS** (-14.4 pts), **TRENT** (-49.9 pts). *Note: Probabilistic picks \u2014 no AI can guarantee tomorrow's exact move.*"
+  },
+  {
+    "id": "t_39466f",
+    "sender": "team",
+    "team_id": "research",
+    "speaker": "Research & Debate Desk",
+    "badge": "RESEARCH",
+    "color": "cobalt",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "**Latest Indian Market Headlines:** \"Share Market Live, Share Market Today: Latest Share Market News, Share Market Live Updates on The Economic Times\" (The Economic Times) | \"Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today\u2019s Trade\" (Kotak Neo) | \"Market News: Share Market Today, NIFTY, BSE/NSE LIVE, Sensex Today, Latest Share Market News Live Updates\" (Livemint). Ask about any specific stock (e.g. *'research TCS'*) for a full Bull vs. Bear breakdown!"
+  },
+  {
+    "id": "t_0f79fc",
+    "sender": "team",
+    "team_id": "risk",
+    "speaker": "Risk & Compliance Officer",
+    "badge": "RISK GATE",
+    "color": "crimson",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "**Risk Firewall Checklist (\u20b910,00,000 mandate):** Max **15%** per single order (\u20b91,50,000), max **20%** in one stock (\u20b92,00,000), minimum **5%** cash reserve (\u20b950,000), and recommended **1% risk-per-trade** (\u20b910,000 stop-loss budget). Mention any stock (e.g. *'size SBIN'*) and I'll calculate exact share quantity!"
+  },
+  {
+    "id": "u_211810",
+    "sender": "user",
+    "speaker": "You",
+    "timestamp_ist": "12:26 IST",
+    "text": "tomorrow top 5 picks"
+  },
+  {
+    "id": "t_d7b9cc",
+    "sender": "team",
+    "team_id": "scout",
+    "speaker": "5-Day AI Scout Team",
+    "badge": "SCOUT 5D",
+    "color": "violet",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "Our latest NSE scan's #1 setup is **TRENT.NS (Trent Ltd.)** at **\u20b93,195.90** (5D: **-0.90%**, score **-41/100**, verdict **SELL**). Mention any NIFTY 500 stock name (like *RELIANCE*, *TRENT*, *HAL*, or *INFY*) and I'll run a live 5-day tape check!"
+  },
+  {
+    "id": "t_db39ad",
+    "sender": "team",
+    "team_id": "nextday",
+    "speaker": "Next-Day Top 5 Team (H\u00b2)",
+    "badge": "NEXT-DAY H\u00b2",
+    "color": "emerald",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "Trained on **551,643 real rows** across **500 NIFTY 500 stocks** (`48.6%` unseen 2025\u201326 win rate, `12/38` Harness\u00b2 edits composed). **Top 5 BUY:** **NTPC** (+4.9 pts), **SBIN** (+17.8 pts), **NESTLEIND** (+17.9 pts), **BAJFINANCE** (+18.4 pts), **ITC** (+3.4 pts). **Top 5 SELL/Avoid:** **AXISBANK** (-25.2 pts), **TITAN** (-57.4 pts), **BHARTIARTL** (-25.5 pts), **ADANIPORTS** (-14.4 pts), **TRENT** (-49.9 pts). *Note: Probabilistic picks \u2014 no AI can guarantee tomorrow's exact move.*"
+  },
+  {
+    "id": "t_f5ac0d",
+    "sender": "team",
+    "team_id": "research",
+    "speaker": "Research & Debate Desk",
+    "badge": "RESEARCH",
+    "color": "cobalt",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "**Latest Indian Market Headlines:** \"Share Market Live, Share Market Today: Latest Share Market News, Share Market Live Updates on The Economic Times\" (The Economic Times) | \"Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today\u2019s Trade\" (Kotak Neo) | \"Jefferies sees Indian equities outperforming EM peers in 2027, sets Nifty target at 29,500\" (Reuters). Ask about any specific stock (e.g. *'research TCS'*) for a full Bull vs. Bear breakdown!"
+  },
+  {
+    "id": "t_7b80af",
+    "sender": "team",
+    "team_id": "risk",
+    "speaker": "Risk & Compliance Officer",
+    "badge": "RISK GATE",
+    "color": "crimson",
+    "mode": "DATA_GROUNDED",
+    "ticker_context": null,
+    "timestamp_ist": "12:26 IST",
+    "text": "**Risk Firewall Checklist (\u20b910,00,000 mandate):** Max **15%** per single order (\u20b91,50,000), max **20%** in one stock (\u20b92,00,000), minimum **5%** cash reserve (\u20b950,000), and recommended **1% risk-per-trade** (\u20b910,000 stop-loss budget). Mention any stock (e.g. *'size SBIN'*) and I'll calculate exact share quantity!"
   }
 ]

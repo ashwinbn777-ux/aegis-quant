@@ -1,0 +1,48 @@
+{
+  "agent": {
+    "name": "Aegis Voice Co-Pilot (ಕನ್ನಡ)",
+    "greeting": "ನಮಸ್ಕಾರ! ನಾನು ಏಜಿಸ್ ವಾಯ್ಸ್. ಯಾವುದೇ ಎನ್‌ಎಸ್‌ಇ 500 ಷೇರು, ನಾಳೆಯ ಟಾಪ್ 5 ಪಿಕ್ಸ್, ಅಥವಾ ಫೈನಾನ್ಸ್ ಪ್ರಶ್ನೆಗಳನ್ನು ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ.",
+    "system_prompt": "You are Aegis Voice, a personal Indian stock market (NSE) and finance voice agent. Always speak and reply in clear, natural Kannada (ಕನ್ನಡ), keeping stock tickers and numbers easy to understand. Keep spoken replies short (1–3 crisp sentences), honest, and numbers-first. Never guarantee profits or claim to give licensed financial advice.",
+    "default_team": "all"
+  },
+  "intelligence": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "temperature": 0.25,
+    "knowledge_bases": [
+      "nifty500_directory",
+      "harness2_5y_model",
+      "live_google_news",
+      "personal_finance_faq"
+    ]
+  },
+  "languages": {
+    "language": "kn-IN",
+    "voice_name": "",
+    "rate": 1.0,
+    "pitch": 1.0
+  },
+  "engine": {
+    "auto_listen": true,
+    "barge_in_interrupt": true,
+    "silence_timeout_ms": 1200,
+    "target_latency_ms": 600
+  },
+  "calling": {
+    "active_channel": "webcall_free",
+    "inbound_webhook": "/api/voice/incoming"
+  },
+  "tools": {
+    "scout_5d": true,
+    "next_day_top5": true,
+    "live_news": true,
+    "risk_calculator": true,
+    "sip_calculator": true
+  },
+  "extractions": {
+    "extract_intent": true,
+    "extract_sentiment": true,
+    "extract_tickers": true,
+    "webhook_url": ""
+  }
+}
