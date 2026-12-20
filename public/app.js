@@ -2206,16 +2206,30 @@ function listenVoiceTurn() {
   // en-IN recognizes Indian accents + English NSE stock names (SBIN, RELIANCE, TCS) cleanly
   rec.lang = "en-IN";
   rec.interimResults = true;
+  rec.continuous = false;
   state.vsRec = rec;
   state.vsStage = "LISTEN";
   render();
+  let lastHeard = "";
+  let sent = false;
   rec.onresult = (e) => {
     const res = e.results?.[e.results.length - 1];
     const heard = res?.[0]?.transcript || "";
+    if (heard.trim()) lastHeard = heard.trim();
     const inp = document.getElementById("vs-test-input");
-    if (inp && heard) inp.value = heard;
-    if (res?.isFinal && heard.trim()) {
-      runVoiceTurn(heard);
+    if (inp && lastHeard) inp.value = lastHeard;
+    if (res?.isFinal && lastHeard && !sent) {
+      sent = true;
+      runVoiceTurn(lastHeard);
+    }
+  };
+  rec.onend = () => {
+    if (!sent && lastHeard && state.vsInCall) {
+      sent = true;
+      runVoiceTurn(lastHeard);
+    } else if (!sent && state.vsInCall) {
+      state.vsStage = "IDLE";
+      render();
     }
   };
   rec.onerror = (ev) => {
@@ -2223,6 +2237,7 @@ function listenVoiceTurn() {
     if (state.vsInCall) state.vsStage = "IDLE";
     render();
   };
+  rec.start();
 }
 
 async function startVoiceCall() {
