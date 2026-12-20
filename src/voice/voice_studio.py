@@ -153,12 +153,60 @@ def _extract_call_metadata(turns: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def process_voice_turn(user_text: str, team: str | None = None) -> dict[str, Any]:
-    """Runs the real-time THINK step with millisecond latency tracking."""
+    """Runs the real-time THINK step with millisecond latency tracking.
+    When an NSE stock is mentioned, executes ALL 7 institutional pipeline stages
+    (Market Ingestion -> 4 Analysts -> Bull/Bear -> Trader -> 3-Persona Risk -> Fund Manager -> Human Gate)
+    and speaks the final BUY / SELL / HOLD verdict in Kannada-mix-English (Kanglish).
+    """
     t0 = time.perf_counter()
     cfg = load_voice_agent_config()
     selected = team or cfg["agent"].get("default_team", "all")
 
-    # Respect enabled tools by routing smartly
+    ticker = _extract_ticker_from_text(user_text)
+    if ticker:
+        try:
+            from src.api.server import execute_pipeline_for_api
+            packet = execute_pipeline_for_api(ticker, auto_approve_paper=False, settle_t1=False)
+            p = packet.snapshot.price
+            bull_n = sum(1 for a in packet.analyst_reports if a.stance == "bullish")
+            bear_n = sum(1 for a in packet.analyst_reports if a.stance == "bearish")
+            bias = packet.research_brief.bias.upper()
+            conv = packet.research_brief.conviction
+            prop = packet.trade_proposal
+            risk_cap = packet.risk_deliberation.consensus_max_qty
+            comp = packet.compliance_check.status
+            dec = packet.allocation_decision
+            side = dec.final_side
+
+            if side == "BUY":
+                verdict_kn = f"ಖರೀದಿ ಮಾಡಬಹುದು (BUY {dec.final_quantity} shares, target ₹{prop.target_price:,.0f}, stop ₹{prop.stop_loss:,.0f})"
+            elif side == "SELL":
+                verdict_kn = f"ಮಾರಾಟ ಮಾಡಿ ಅಥವಾ ದೂರವಿರಿ (SELL {dec.final_quantity} shares, stop ₹{prop.stop_loss:,.0f})"
+            else:
+                verdict_kn = "ಸದ್ಯಕ್ಕೆ ಕಾಯಿರಿ (HOLD — clear trend ಇಲ್ಲ)"
+
+            spoken = (
+                f"ನಮಸ್ಕಾರ! {packet.ticker} latest price ₹{p:,.2f} ಇದೆ. "
+                f"Stage 2 (4 Analysts): {bull_n} bullish, {bear_n} bearish. "
+                f"Stage 3 (Bull vs Bear & Research Mgr): {bias} bias, conviction {conv:.2f}. "
+                f"Stage 4 & 5 (Trader, 3-Persona Risk & Compliance): Trader {prop.side} {prop.quantity}, Risk cap {risk_cap}, Compliance {comp}. "
+                f"Stage 6 & 7 (Fund Manager & Human Gate): Final verdict — {verdict_kn}. "
+                f"ಇದು Human Fiduciary Gate ನಲ್ಲಿ ನಿಮ್ಮ approval ಗೆ ready ಇದೆ."
+            )
+            think_ms = int((time.perf_counter() - t0) * 1000)
+            return {
+                "speaker": cfg["agent"]["name"],
+                "badge": "7-STAGE PIPELINE",
+                "mode": "FULL_7_STAGE_KANGLISH",
+                "spoken_text": spoken,
+                "display_replies": [],
+                "think_ms": think_ms,
+                "timestamp_ist": datetime.now(IST).strftime("%H:%M:%S IST"),
+            }
+        except Exception:
+            pass
+
+    # Fallback to War Room for general finance / SIP / tax questions
     res = send_war_room_message(user_text, selected_team=selected)
     replies = res.get("replies") or []
 
