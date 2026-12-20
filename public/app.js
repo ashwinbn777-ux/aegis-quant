@@ -1654,16 +1654,19 @@ function renderVoiceStudio() {
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title">Agent Configuration (7 Tabs)</div>
-        <button class="btn btn-primary btn-sm" id="btn-vs-save">Save Config</button>
+    <details class="advanced">
+      <summary>⚙️ Agent Configuration (7 Tabs)</summary>
+      <div class="card" style="margin-top:12px;">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div class="card-title">Agent Configuration (7 Tabs)</div>
+          <button class="btn btn-primary btn-sm" id="btn-vs-save">Save Config</button>
+        </div>
+        <div class="tabs" style="overflow-x:auto;">
+          ${tabs.map(([id, label]) => `<button class="tab-btn ${state.vsTab === id ? "active" : ""}" data-vs-tab="${id}">${label}</button>`).join("")}
+        </div>
+        <div>${tabContent}</div>
       </div>
-      <div class="tabs" style="overflow-x:auto;">
-        ${tabs.map(([id, label]) => `<button class="tab-btn ${state.vsTab === id ? "active" : ""}" data-vs-tab="${id}">${label}</button>`).join("")}
-      </div>
-      <div>${tabContent}</div>
-    </div>
+    </details>
   `;
 }
 
@@ -2160,6 +2163,15 @@ function bindViewEvents() {
   if (unsettleBtn) unsettleBtn.addEventListener("click", () => runReconcile(false));
 }
 
+function pickMaleVoice(voices, lang) {
+  const maleHints = ["male", "rishi", "prabhat", "ravi", "hemant", "gagan", "daniel", "david", "alex", "mark", "guy"];
+  const prefix = (lang || "kn-IN").split("-")[0].toLowerCase();
+  const byLang = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+  const byEnIn = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en-in"));
+  const pool = byLang.length ? byLang : (byEnIn.length ? byEnIn : voices);
+  return pool.find((v) => maleHints.some((h) => v.name.toLowerCase().includes(h))) || pool[0] || null;
+}
+
 function speakVoiceText(text, onDone) {
   const cfg = state.voiceStudio?.config;
   if (!("speechSynthesis" in window)) {
@@ -2171,11 +2183,10 @@ function speakVoiceText(text, onDone) {
   const lang = cfg?.languages?.language || "kn-IN";
   u.lang = lang;
   const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-  const exact = voices.find((v) => v.lang && v.lang.toLowerCase() === lang.toLowerCase());
-  const prefix = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.split("-")[0].toLowerCase()));
-  if (exact || prefix) u.voice = exact || prefix;
+  const chosen = pickMaleVoice(voices, lang);
+  if (chosen) u.voice = chosen;
   u.rate = Number(cfg?.languages?.rate || 1.0);
-  u.pitch = Number(cfg?.languages?.pitch || 1.0);
+  u.pitch = 0.85;
   u.onend = () => { if (onDone) onDone(); };
   u.onerror = () => { if (onDone) onDone(); };
   window.speechSynthesis.speak(u);
@@ -2183,21 +2194,32 @@ function speakVoiceText(text, onDone) {
 
 function listenVoiceTurn() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR || !state.vsInCall) return;
+  if (!SR) {
+    showToast("Voice mic requires Chrome or Edge browser.", true);
+    return;
+  }
+  if (!state.vsInCall) return;
   try {
     if (state.vsRec) state.vsRec.stop();
   } catch {}
   const rec = new SR();
-  rec.lang = state.voiceStudio?.config?.languages?.language || "en-IN";
-  rec.interimResults = false;
+  // en-IN recognizes Indian accents + English NSE stock names (SBIN, RELIANCE, TCS) cleanly
+  rec.lang = "en-IN";
+  rec.interimResults = true;
   state.vsRec = rec;
   state.vsStage = "LISTEN";
   render();
   rec.onresult = (e) => {
-    const heard = e.results?.[0]?.[0]?.transcript || "";
-    if (heard.trim()) runVoiceTurn(heard);
+    const res = e.results?.[e.results.length - 1];
+    const heard = res?.[0]?.transcript || "";
+    const inp = document.getElementById("vs-test-input");
+    if (inp && heard) inp.value = heard;
+    if (res?.isFinal && heard.trim()) {
+      runVoiceTurn(heard);
+    }
   };
-  rec.onerror = () => {
+  rec.onerror = (ev) => {
+    showToast(`Mic error: ${ev?.error || "check mic permission"}`, true);
     if (state.vsInCall) state.vsStage = "IDLE";
     render();
   };

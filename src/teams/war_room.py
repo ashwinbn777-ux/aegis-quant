@@ -140,11 +140,13 @@ def _extract_ticker_from_text(text: str) -> str | None:
     low = text.lower()
     aliases = {
         "reliance": "RELIANCE.NS", "tata motors": "TATAMOTORS.NS", "infosys": "INFY.NS",
-        "hdfc": "HDFCBANK.NS", "icici": "ICICIBANK.NS", "sbi": "SBIN.NS",
-        "larsen": "LT.NS", "toubro": "LT.NS", "airtel": "BHARTIARTL.NS",
-        "trent": "TRENT.NS", "bajaj finance": "BAJFINANCE.NS", "kotak": "KOTAKBANK.NS",
-        "wipro": "WIPRO.NS", "maruti": "MARUTI.NS", "asian paint": "ASIANPAINT.NS",
-        "sun pharma": "SUNPHARMA.NS", "titan": "TITAN.NS", "adani ports": "ADANIPORTS.NS",
+        "hdfc": "HDFCBANK.NS", "icici": "ICICIBANK.NS", "sbi": "SBIN.NS", "sbin": "SBIN.NS",
+        "s b i n": "SBIN.NS", "state bank": "SBIN.NS", "larsen": "LT.NS", "toubro": "LT.NS",
+        "l&t": "LT.NS", "airtel": "BHARTIARTL.NS", "trent": "TRENT.NS",
+        "bajaj finance": "BAJFINANCE.NS", "kotak": "KOTAKBANK.NS", "wipro": "WIPRO.NS",
+        "asian paint": "ASIANPAINT.NS", "sun pharma": "SUNPHARMA.NS", "titan": "TITAN.NS",
+        "adani ports": "ADANIPORTS.NS", "maruti": "MARUTI.NS", "itc": "ITC.NS",
+        "ntpc": "NTPC.NS", "ongc": "ONGC.NS", "cipla": "CIPLA.NS", "hal": "HAL.NS",
     }
     for k, sym in aliases.items():
         if k in low and sym in SECURITY_MASTER:
