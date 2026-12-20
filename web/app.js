@@ -1564,171 +1564,93 @@ function renderVoiceStudio() {
   const avgThink = state.vsLatencies.length
     ? Math.round(state.vsLatencies.reduce((a, b) => a + b, 0) / state.vsLatencies.length)
     : 0;
-  const stageBadge = (name, label) => {
-    const active = state.vsStage === name;
-    return `<span class="badge ${active ? "emerald" : "slate"}" style="${active ? "transform:scale(1.04);" : ""}">${active ? "● " : ""}${label}</span>`;
-  };
-
-  let tabContent = "";
+  let tabContent = `<div class="card-sub">Select a tab above to configure your voice agent.</div>`;
   if (state.vsTab === "agent") {
-    tabContent = `
-      <div class="grid-2">
-        <div>
-          <label class="card-sub">Agent Name</label>
-          <input id="vs-agent-name" class="input" value="${escapeHtml(cfg.agent.name)}" style="margin:4px 0 10px;" />
-          <label class="card-sub">Default AI Team</label>
-          <select id="vs-agent-team" class="ticker-select" style="width:100%;margin-top:4px;">
-            ${["all", "scout", "nextday", "research", "risk", "advisor"].map((t) => `<option value="${t}" ${cfg.agent.default_team === t ? "selected" : ""}>@${t}</option>`).join("")}
-          </select>
-        </div>
-        <div>
-          <label class="card-sub">Call Greeting (Spoken on Answer)</label>
-          <textarea id="vs-agent-greeting" class="textarea" style="margin-top:4px;min-height:84px;">${escapeHtml(cfg.agent.greeting)}</textarea>
-        </div>
-      </div>
-      <div style="margin-top:10px;">
-        <label class="card-sub">System Prompt (Persona &amp; Guardrails)</label>
-        <textarea id="vs-agent-prompt" class="textarea" style="margin-top:4px;min-height:76px;">${escapeHtml(cfg.agent.system_prompt)}</textarea>
-      </div>`;
-  } else if (state.vsTab === "intelligence") {
-    const kbs = cfg.intelligence.knowledge_bases || [];
-    tabContent = `
-      <div class="grid-3">
-        <div>
-          <label class="card-sub">LLM Provider</label>
-          <input class="input mono" value="${escapeHtml(cfg.intelligence.provider)} (${escapeHtml(vs.llm_status?.mode || "FALLBACK")})" disabled style="margin-top:4px;" />
-        </div>
-        <div>
-          <label class="card-sub">Model</label>
-          <select id="vs-intel-model" class="ticker-select" style="width:100%;margin-top:4px;">
-            ${["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"].map((m) => `<option value="${m}" ${cfg.intelligence.model === m ? "selected" : ""}>${m}</option>`).join("")}
-          </select>
-        </div>
-        <div>
-          <label class="card-sub">Temperature</label>
-          <input id="vs-intel-temp" class="input mono" type="number" step="0.05" min="0" max="1" value="${cfg.intelligence.temperature}" style="margin-top:4px;" />
-        </div>
-      </div>
-      <div style="margin-top:12px;">
-        <div class="card-sub" style="margin-bottom:6px;">Connected Knowledge Bases (Live Grounding)</div>
-        <div class="chip-list">
-          ${["nifty500_directory", "harness2_5y_model", "live_google_news", "personal_finance_faq"].map((k) => `<span class="badge ${kbs.includes(k) ? "emerald" : "slate"}">✓ ${escapeHtml(k)}</span>`).join("")}
-        </div>
-      </div>`;
+    tabContent = `<div class="grid-2"><div><label class="card-sub">Agent Name</label><input id="vs-agent-name" class="input" value="${escapeHtml(cfg.agent.name)}" style="margin:4px 0 10px;" /><label class="card-sub">Default AI Team</label><select id="vs-agent-team" class="ticker-select" style="width:100%;margin-top:4px;">${["all", "scout", "nextday", "research", "risk", "advisor"].map((t) => `<option value="${t}" ${cfg.agent.default_team === t ? "selected" : ""}>@${t}</option>`).join("")}</select></div><div><label class="card-sub">Call Greeting</label><textarea id="vs-agent-greeting" class="textarea" style="margin-top:4px;min-height:84px;">${escapeHtml(cfg.agent.greeting)}</textarea></div></div><div style="margin-top:10px;"><label class="card-sub">System Prompt</label><textarea id="vs-agent-prompt" class="textarea" style="margin-top:4px;min-height:76px;">${escapeHtml(cfg.agent.system_prompt)}</textarea></div>`;
   } else if (state.vsTab === "languages") {
-    tabContent = `
-      <div class="grid-3">
-        <div>
-          <label class="card-sub">Speech Language / Accent (STT &amp; TTS)</label>
-          <select id="vs-lang-code" class="ticker-select" style="width:100%;margin-top:4px;">
-            ${[["kn-IN", "ಕನ್ನಡ — Kannada (India)"], ["en-IN", "English (India)"], ["hi-IN", "हिन्दी — Hindi (India)"], ["en-US", "English (US)"], ["en-GB", "English (UK)"]].map(([c, l]) => `<option value="${c}" ${cfg.languages.language === c ? "selected" : ""}>${l} (${c})</option>`).join("")}
-          </select>
-        </div>
-        <div>
-          <label class="card-sub">Voice Speed (Rate)</label>
-          <input id="vs-lang-rate" class="input mono" type="number" step="0.05" min="0.7" max="1.6" value="${cfg.languages.rate}" style="margin-top:4px;" />
-        </div>
-        <div>
-          <label class="card-sub">Voice Pitch</label>
-          <input id="vs-lang-pitch" class="input mono" type="number" step="0.05" min="0.6" max="1.5" value="${cfg.languages.pitch}" style="margin-top:4px;" />
-        </div>
-      </div>`;
+    tabContent = `<div class="grid-3"><div><label class="card-sub">Speech Language</label><select id="vs-lang-code" class="ticker-select" style="width:100%;margin-top:4px;">${[["kn-IN", "ಕನ್ನಡ — Kannada (India)"], ["en-IN", "English (India)"], ["hi-IN", "हिन्दी — Hindi (India)"], ["en-US", "English (US)"]].map(([c, l]) => `<option value="${c}" ${cfg.languages.language === c ? "selected" : ""}>${l} (${c})</option>`).join("")}</select></div><div><label class="card-sub">Rate</label><input id="vs-lang-rate" class="input mono" type="number" step="0.05" min="0.7" max="1.6" value="${cfg.languages.rate}" style="margin-top:4px;" /></div><div><label class="card-sub">Pitch</label><input id="vs-lang-pitch" class="input mono" type="number" step="0.05" min="0.6" max="1.5" value="${cfg.languages.pitch}" style="margin-top:4px;" /></div></div>`;
   } else if (state.vsTab === "engine") {
-    tabContent = `
-      <div class="grid-2">
-        <label class="checkbox-row"><input type="checkbox" id="vs-eng-autolisten" ${cfg.engine.auto_listen ? "checked" : ""} /> <span><strong>Auto-Listen Loop</strong> — automatically re-open mic after agent finishes speaking</span></label>
-        <label class="checkbox-row"><input type="checkbox" id="vs-eng-bargein" ${cfg.engine.barge_in_interrupt ? "checked" : ""} /> <span><strong>Barge-in / Interruption</strong> — cancel agent speech immediately when you interrupt</span></label>
-        <div>
-          <label class="card-sub">Silence Timeout (ms)</label>
-          <input id="vs-eng-silence" class="input mono" type="number" min="400" max="4000" step="100" value="${cfg.engine.silence_timeout_ms}" style="margin-top:4px;" />
-        </div>
-        <div>
-          <label class="card-sub">Target Pipeline Latency (ms)</label>
-          <input id="vs-eng-target" class="input mono" type="number" min="200" max="2000" step="50" value="${cfg.engine.target_latency_ms}" style="margin-top:4px;" />
-        </div>
-      </div>`;
+    tabContent = `<div class="grid-2"><label class="checkbox-row"><input type="checkbox" id="vs-eng-autolisten" ${cfg.engine.auto_listen ? "checked" : ""} /> <span>Auto-Listen Loop</span></label><label class="checkbox-row"><input type="checkbox" id="vs-eng-bargein" ${cfg.engine.barge_in_interrupt ? "checked" : ""} /> <span>Barge-in / Interrupt</span></label><div><label class="card-sub">Silence Timeout (ms)</label><input id="vs-eng-silence" class="input mono" type="number" value="${cfg.engine.silence_timeout_ms}" /></div><div><label class="card-sub">Target Latency (ms)</label><input id="vs-eng-target" class="input mono" type="number" value="${cfg.engine.target_latency_ms}" /></div></div>`;
+  } else if (state.vsTab === "intelligence") {
+    tabContent = `<div class="grid-3"><div><label class="card-sub">Provider</label><input class="input mono" value="${escapeHtml(cfg.intelligence.provider)} (${escapeHtml(vs.llm_status?.mode || "FALLBACK")})" disabled /></div><div><label class="card-sub">Model</label><select id="vs-intel-model" class="ticker-select" style="width:100%;">${["gemini-2.5-flash", "gemini-2.5-pro"].map((m) => `<option value="${m}" ${cfg.intelligence.model === m ? "selected" : ""}>${m}</option>`).join("")}</select></div><div><label class="card-sub">Temperature</label><input id="vs-intel-temp" class="input mono" type="number" step="0.05" value="${cfg.intelligence.temperature}" /></div></div>`;
   } else if (state.vsTab === "calling") {
-    tabContent = `
-      <div class="grid-2">
-        <div class="queue-item" style="margin:0;cursor:default;border-left:3px solid var(--emerald);">
-          <strong>Browser WebCall (Personal · FREE ₹0)</strong>
-          <div class="card-sub" style="margin-top:4px;">Real-time Listen → Think → Speak right in Chrome/Edge on desktop or phone. Zero per-minute cost!</div>
-        </div>
-        <div class="queue-item" style="margin:0;cursor:default;border-left:3px solid ${vs.phone_status?.ready ? "var(--emerald)" : "var(--amber)"};">
-          <strong>PSTN Carrier Bridge (${escapeHtml(vs.phone_status?.provider?.toUpperCase() || "SINCH")})</strong>
-          <div class="card-sub mono" style="margin-top:4px;">Target: ${escapeHtml(vs.phone_status?.to_number_masked || "Not set")} · Webhook: /api/voice/incoming</div>
-          <div class="card-sub" style="margin-top:3px;">${escapeHtml(vs.phone_status?.note || "")}</div>
-        </div>
-      </div>`;
+    tabContent = `<div class="card-sub">Personal Browser WebCall: <strong>FREE ₹0</strong> · PSTN Bridge: ${escapeHtml(vs.phone_status?.to_number_masked || "Not set")} (${escapeHtml(vs.phone_status?.note || "")})</div>`;
   } else if (state.vsTab === "tools") {
-    const toolMeta = [
-      ["scout_5d", "5-Day AI Scout Tool", "Fetches live 5-day candlestick tape & factor score"],
-      ["next_day_top5", "Next-Day Top 5 (H²)", "Reads 551k-row Harness² picks & learned weights"],
-      ["live_news", "Live Google News RSS", "Pulls breaking Indian stock headlines mid-call"],
-      ["risk_calculator", "1% Risk & Sizing Tool", "Calculates safe share quantity & stop-loss"],
-      ["sip_calculator", "SIP Compounding Tool", "Computes exact SIP future value on spoken numbers"],
-    ];
-    tabContent = `<div class="grid-2">${toolMeta.map(([k, title, desc]) => `
-      <label class="queue-item checkbox-row" style="margin:0;">
-        <input type="checkbox" data-vs-tool="${k}" ${cfg.tools[k] ? "checked" : ""} />
-        <div><strong>${title}</strong><div class="card-sub">${desc}</div></div>
-      </label>`).join("")}</div>`;
-  } else {
-    tabContent = `
-      <div class="grid-3" style="margin-bottom:10px;">
-        <label class="checkbox-row"><input type="checkbox" id="vs-ext-intent" ${cfg.extractions.extract_intent ? "checked" : ""} /> <span>Extract Intent</span></label>
-        <label class="checkbox-row"><input type="checkbox" id="vs-ext-sent" ${cfg.extractions.extract_sentiment ? "checked" : ""} /> <span>Extract Sentiment</span></label>
-        <label class="checkbox-row"><input type="checkbox" id="vs-ext-tick" ${cfg.extractions.extract_tickers ? "checked" : ""} /> <span>Extract NSE Tickers</span></label>
-      </div>
-      <label class="card-sub">Optional Post-Call Webhook URL (POST JSON after call ends)</label>
-      <input id="vs-ext-webhook" class="input mono" placeholder="https://your-webhook-endpoint..." value="${escapeHtml(cfg.extractions.webhook_url || "")}" style="margin-top:4px;" />`;
+    tabContent = `<div class="grid-2">${[["scout_5d", "5-Day AI Scout"], ["next_day_top5", "Next-Day Top 5 (H²)"], ["live_news", "Live Google News"], ["risk_calculator", "1% Risk Sizing"], ["sip_calculator", "SIP Math"]].map(([k, l]) => `<label class="checkbox-row"><input type="checkbox" data-vs-tool="${k}" ${cfg.tools[k] ? "checked" : ""} /> <span>${l}</span></label>`).join("")}</div>`;
+  } else if (state.vsTab === "extractions") {
+    tabContent = `<div class="grid-3" style="margin-bottom:8px;"><label class="checkbox-row"><input type="checkbox" id="vs-ext-intent" ${cfg.extractions.extract_intent ? "checked" : ""} /> <span>Intent</span></label><label class="checkbox-row"><input type="checkbox" id="vs-ext-sent" ${cfg.extractions.extract_sentiment ? "checked" : ""} /> <span>Sentiment</span></label><label class="checkbox-row"><input type="checkbox" id="vs-ext-tick" ${cfg.extractions.extract_tickers ? "checked" : ""} /> <span>Tickers</span></label></div><input id="vs-ext-webhook" class="input mono" placeholder="Optional webhook URL" value="${escapeHtml(cfg.extractions.webhook_url || "")}" />`;
   }
+
+  const orbClass = state.vsStage === "LISTEN" ? "listen" : state.vsStage === "THINK" ? "think" : state.vsStage === "SPEAK" ? "speak" : "";
+  const orbIcon = state.vsStage === "LISTEN" ? "🎙️" : state.vsStage === "THINK" ? "🧠" : state.vsStage === "SPEAK" ? "🔊" : "✨";
+  const stageText = state.vsStage === "LISTEN"
+    ? "Listening... speak now"
+    : state.vsStage === "THINK"
+    ? "Thinking with live NSE data..."
+    : state.vsStage === "SPEAK"
+    ? "Speaking reply..."
+    : "Tap Start Voice Call or ask anything below";
+
+  const quickVoiceChips = [
+    "ನಾಳೆಯ ಟಾಪ್ 5 ಪಿಕ್ಸ್",
+    "RELIANCE ಚೆಕ್ ಮಾಡಿ",
+    "SBIN ರಿಸ್ಕ್ ಸೈಜ್",
+    "SIP 10000 for 10 years at 12%",
+  ];
 
   return `
     <div class="page-header">
       <div>
-        <div class="page-title">Personal Voice AI Studio (Bolna-Style)</div>
-        <div class="page-subtitle">Your private, ₹0 real-time <strong>Listen (STT) → Think → Speak (TTS)</strong> voice agent across all 7 configuration tabs.</div>
+        <div class="page-title">Voice AI Studio — ${escapeHtml(cfg.agent.name)}</div>
+        <div class="page-subtitle">Conversational Gemini / ChatGPT-style voice assistant (<strong>${escapeHtml(cfg.languages.language)}</strong>) · ₹0 personal WebCall.</div>
       </div>
-      <span class="badge emerald">100% PERSONAL · FREE WEBCALL</span>
+      <span class="badge emerald">CONVERSATIONAL · FREE</span>
     </div>
 
-    <div class="card" style="border-left:4px solid ${state.vsInCall ? "var(--emerald)" : "var(--cobalt)"};">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Live Voice Call Console — ${escapeHtml(cfg.agent.name)}</div>
-          <div style="display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;">
-            ${stageBadge("LISTEN", "1. Listen (STT)")}
-            <span class="muted">→</span>
-            ${stageBadge("THINK", "2. Think (AI)")}
-            <span class="muted">→</span>
-            ${stageBadge("SPEAK", "3. Speak (TTS)")}
-            <span class="chip mono" style="padding:2px 8px;font-size:11px;">Avg Think: <strong>${avgThink} ms</strong></span>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;">
+    <div class="card">
+      <div class="voice-orb-wrap">
+        <div class="voice-orb ${orbClass}">${orbIcon}</div>
+        <div style="font-weight:700;font-size:15px;">${stageText}</div>
+        <div class="card-sub mono" style="margin-top:3px;">${escapeHtml(cfg.languages.language)} · Avg Think: <strong>${avgThink} ms</strong></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;">
           ${state.vsInCall ? `
             <button class="btn btn-sm" id="btn-vs-interrupt">✋ Interrupt</button>
             <button class="btn btn-sm btn-danger-ghost" id="btn-vs-end">■ End &amp; Save Call</button>
           ` : `
-            <button class="btn btn-emerald" id="btn-vs-start">📞 Start Free Voice Call</button>
+            <button class="btn btn-emerald" id="btn-vs-start">📞 Start Voice Call</button>
           `}
         </div>
       </div>
 
-      <div id="vs-transcript" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;min-height:110px;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
-        ${state.vsTurns.length === 0 ? `<div class="muted">Click <strong>Start Free Voice Call</strong> to begin talking by microphone — or type a quick test turn below!</div>` : state.vsTurns.map((t) => `
-          <div style="font-size:12.5px;">
-            <strong class="${t.speaker === "user" ? "text-cobalt" : "text-emerald"}" style="color:${t.speaker === "user" ? "var(--cobalt)" : "var(--emerald)"};">${t.speaker === "user" ? "You" : escapeHtml(cfg.agent.name)}</strong>
-            <span class="card-sub mono"> (${escapeHtml(t.time || "")}${t.think_ms ? ` · ${t.think_ms}ms` : ""})</span>:
-            ${escapeHtml(t.text)}
+      <div id="vs-transcript" class="chat-stream">
+        ${state.vsTurns.length === 0 ? `
+          <div class="bubble-ai">
+            <strong>${escapeHtml(cfg.agent.name)}</strong>
+            <div style="margin-top:3px;">${escapeHtml(cfg.agent.greeting)}</div>
           </div>
-        `).join("")}
+        ` : state.vsTurns.map((t) => {
+          if (t.speaker === "user") {
+            return `<div class="bubble-user"><div>${escapeHtml(t.text)}</div><div style="font-size:10px;opacity:0.8;margin-top:3px;">${escapeHtml(t.time || "")}</div></div>`;
+          }
+          return `
+            <div class="bubble-ai">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;">
+                <strong style="font-size:12px;color:var(--cobalt);">${escapeHtml(cfg.agent.name)}</strong>
+                <span class="card-sub mono" style="font-size:10.5px;">${escapeHtml(t.time || "")}${t.think_ms ? ` · ${t.think_ms}ms` : ""}</span>
+              </div>
+              <div>${escapeHtml(t.text)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        ${quickVoiceChips.map((q) => `<button class="btn btn-sm" style="font-size:11.5px;font-weight:500;" data-vs-chip="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join("")}
       </div>
 
       <div style="display:flex;gap:8px;">
-        <input id="vs-test-input" class="input" placeholder="Say something (or type to test a call turn, e.g. 'check SBIN' or 'tomorrow top 5')..." />
-        <button class="btn btn-primary btn-sm" id="btn-vs-send-turn">Send Turn</button>
+        <input id="vs-test-input" class="input" placeholder="Type or speak in Kannada / English..." />
+        <button class="btn btn-primary" id="btn-vs-send-turn">Send</button>
       </div>
     </div>
 
@@ -1912,6 +1834,10 @@ function bindViewEvents() {
       }
     });
   }
+
+  document.querySelectorAll("[data-vs-chip]").forEach((btn) => {
+    btn.addEventListener("click", () => runVoiceTurn(btn.dataset.vsChip));
+  });
 
   const vsSend = document.getElementById("btn-vs-send-turn");
   const vsInp = document.getElementById("vs-test-input");
@@ -2437,8 +2363,18 @@ async function runReconcile(settleT1) {
 }
 
 async function boot() {
+  const closeMobileMenu = () => {
+    document.getElementById("sidebar")?.classList.remove("open");
+    document.getElementById("sidebar-backdrop")?.classList.remove("open");
+  };
+  document.getElementById("btn-mobile-menu")?.addEventListener("click", () => {
+    document.getElementById("sidebar")?.classList.toggle("open");
+    document.getElementById("sidebar-backdrop")?.classList.toggle("open");
+  });
+  document.getElementById("sidebar-backdrop")?.addEventListener("click", closeMobileMenu);
+
   document.querySelectorAll(".nav-item").forEach((btn) => {
-    btn.addEventListener("click", () => { state.view = btn.dataset.view; render(); });
+    btn.addEventListener("click", () => { state.view = btn.dataset.view; closeMobileMenu(); render(); });
   });
 
   document.getElementById("btn-run-workflow").addEventListener("click", async () => {

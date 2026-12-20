@@ -13,8 +13,9 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <div class="app-shell">
-      <aside class="sidebar">
+      <aside class="sidebar" id="sidebar">
         <div class="brand">
           <div class="brand-mark">A</div>
           <div>
@@ -94,6 +95,7 @@
       <div class="main">
         <header class="topbar">
           <div class="topbar-left">
+            <button class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Open menu">☰</button>
             <input
               id="ticker-select"
               class="ticker-select"
