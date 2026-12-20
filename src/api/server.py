@@ -280,12 +280,12 @@ class AegisHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
-        path = parsed.path
+        qs = parse_qs(parsed.query)
+        path = (qs.get("__path") or [parsed.path])[0]
 
         if path == "/api/runs":
             return self._send_json({"runs": load_all_runs()})
         if path == "/api/universe":
-            qs = parse_qs(parsed.query)
             q = (qs.get("q") or [""])[0]
             sector = (qs.get("sector") or [""])[0]
             limit = int((qs.get("limit") or ["501"])[0])
@@ -303,7 +303,6 @@ class AegisHandler(BaseHTTPRequestHandler):
         if path == "/api/voice-studio":
             return self._send_json(get_voice_studio_state())
         if path == "/api/scout/news":
-            qs = parse_qs(parsed.query)
             ticker = (qs.get("ticker") or ["LT.NS"])[0].upper()
             news = fetch_live_nse_news(ticker, limit=6)
             scout = load_saved_scout()
@@ -353,7 +352,8 @@ class AegisHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
-        path = parsed.path
+        qs = parse_qs(parsed.query)
+        path = (qs.get("__path") or [parsed.path])[0]
         if path == "/api/voice/incoming":
             length = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(length).decode("utf-8", errors="ignore") if length else ""
